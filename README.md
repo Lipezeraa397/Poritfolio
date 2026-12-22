@@ -59,7 +59,7 @@ Projeto de amplificador operacional discreto com BJTs, simulações em LTspice e
 - **Pasta:** [04-ampop-layout-ci](04-ampop-layout-ci/)
 - **Repositório individual:** [Lipezeraa397/04-ampop-layout-ci](https://github.com/Lipezeraa397/04-ampop-layout-ci)
 
-![Esquemático de referência do amplificador diferencial](04-ampop-layout-ci/Rasbiscos.png)
+![Circuito do AmpOp no LTspice](04-ampop-layout-ci/SimulacaoLT/Draft7.png)
 
 ### 05 — Pisca-pisca
 

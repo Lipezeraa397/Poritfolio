@@ -77,9 +77,10 @@ Há dois estilos:
 ```
 .
 ├── EspecificacaoAMPOP.txt
-├── ChecagemDoAmpOp.jpeg
-├── Rasbiscos.png
 ├── SimulacaoLT/
+│   ├── Draft7.asc
+│   ├── Draft7.png
+│   └── ProjetoFInal.asc
 ├── SimulacaoSimulink/
 ├── Layoult/
 └── Nova pasta/
@@ -89,13 +90,9 @@ Os exemplos MathWorks `AudioPowerAmplifier/`, `ClassERFAmplifier/` e `Differenti
 
 ## Resultados
 
-Esquemático de referência usado no estudo do estágio diferencial:
+Circuito desenvolvido no LTspice, exportado de `Draft7.asc`: par diferencial, carga, saída classe AB com 1N4148 e capacitor Miller de 33 pF.
 
-![Amplificador diferencial com saída single-ended](Rasbiscos.png)
-
-Anotações de teste: ganho diferencial, buffer, slew rate e resposta a degrau.
-
-![Quadro com testes do AmpOp](ChecagemDoAmpOp.jpeg)
+![Circuito do AmpOp no LTspice](SimulacaoLT/Draft7.png)
 
 Composição com esquemático, layout colorido e células de transistor:
 
