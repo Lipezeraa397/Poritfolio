@@ -9,6 +9,11 @@ ECGsim/
 *.zip
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
+analysis_export/debug_full_system_run.log
+analysis_export/ecgsim_setup.log
+analysis_export/debug_pipeline_report.json
 
 # Terceiros: origem e permissão de publicação ainda não confirmadas
 matlab/readECGsim.m

@@ -1,160 +1,100 @@
-# Portfólio — Engenharia Eletrônica
+# Engineering Portfolio
 
-Repositório acadêmico com dez projetos de processamento de sinais biomédicos, circuitos analógicos, layout de circuito integrado, placas de circuito impresso e modelagem mecânica.
+This repository collects ten academic engineering projects in biomedical signal processing, medical image reconstruction, analog circuit design, integrated-circuit layout, printed-circuit assembly, experimental microelectronics, and mechanical CAD.
 
-Os trabalhos foram desenvolvidos no contexto da formação em Engenharia Eletrônica da UTFPR. As fotografias de bancada identificam o campus e os equipamentos de laboratório; o roteiro do circuito com relé cita a UTFPR — Campus Cornélio Procópio.
+The work was developed during Electrical and Electronics Engineering studies at UTFPR. Laboratory photographs identify UTFPR benches and instruments. Project maturity varies: some folders contain simulation and analysis only, others include PCB design, prototype photographs, or bench measurements.
 
-Este portfólio reúne código, simulações, arquivos de CAD e registros experimentais. Cada pasta tem um README próprio, com o que está implementado, como abrir ou executar o material e quais limitações foram observadas nos arquivos.
+Each project folder has its own README describing what the files actually contain, how to open or run the material, and which limitations remain.
 
-## Áreas demonstradas
+## Technical focus areas
 
-| Área | Onde aparece |
+| Area | Projects |
 |---|---|
-| Processamento de sinais biomédicos | [01-ecgsim](01-ecgsim/), [03-biopotenciais](03-biopotenciais/) |
-| Imagens médicas e visualização 3D | [02-tomografia-computadorizada](02-tomografia-computadorizada/) |
-| Circuitos analógicos e simulação SPICE | [04-ampop-layout-ci](04-ampop-layout-ci/), [06-dpc-rele](06-dpc-rele/), [07-dpc-placa-final](07-dpc-placa-final/), [10-pratica-4](10-pratica-4/) |
-| Layout de CI e dimensionamento físico | [04-ampop-layout-ci](04-ampop-layout-ci/) |
-| PCB, montagem e instrumentação | [05-dpc-pisca-pisca](05-dpc-pisca-pisca/), [06-dpc-rele](06-dpc-rele/), [07-dpc-placa-final](07-dpc-placa-final/), [09-microeletronica](09-microeletronica/) |
-| CAD mecânico | [05-dpc-pisca-pisca](05-dpc-pisca-pisca/), [08-dpc-suporte-celular](08-dpc-suporte-celular/) |
+| Signal Processing and Biomedical Engineering | [01-ecg-signal-processing](01-ecg-signal-processing/), [02-ct-medical-image-reconstruction](02-ct-medical-image-reconstruction/), [03-ecg-rhythm-analysis](03-ecg-rhythm-analysis/) |
+| Electronic Hardware and Circuit Design | [04-analog-opamp-design-and-layout](04-analog-opamp-design-and-layout/), [06-ldr-based-relay-control](06-ldr-based-relay-control/), [07-bjt-temperature-sensor-and-readout](07-bjt-temperature-sensor-and-readout/), [10-lm35-analog-signal-conditioning](10-lm35-analog-signal-conditioning/) |
+| Embedded Systems and Instrumentation | [05-dual-led-flasher-prototype](05-dual-led-flasher-prototype/), [06-ldr-based-relay-control](06-ldr-based-relay-control/), [09-microelectronics-experimental-characterization](09-microelectronics-experimental-characterization/), [10-lm35-analog-signal-conditioning](10-lm35-analog-signal-conditioning/) |
+| Computational Engineering and CAD | [02-ct-medical-image-reconstruction](02-ct-medical-image-reconstruction/), [05-dual-led-flasher-prototype](05-dual-led-flasher-prototype/), [08-mechanical-cad-design](08-mechanical-cad-design/) |
 
-## Índice dos projetos
+## Featured projects
 
-### 01 — ECGsim
+These four projects are highlighted because they currently provide the clearest combination of documented method and repository evidence. Featured status is an editorial choice.
 
-Pipeline em Python e MATLAB para importar um caso exportado pelo ECGsim, alinhar potencial transmembrana e ECG, filtrar o sinal, estimar o instante de ativação e visualizar o resultado em um dashboard Streamlit.
+### ECG Signal Processing
 
-- **Tecnologias:** Python, MATLAB, Streamlit, Plotly, SciPy, pytest
-- **Competências:** leitura de formatos do ECGsim, filtragem digital, detecção de QRS, integração MATLAB–Python, interface didática
-- **Pasta:** [01-ecgsim](01-ecgsim/)
-- **Repositório individual:** [Lipezeraa397/01-ecgsim](https://github.com/Lipezeraa397/01-ecgsim)
+Python and MATLAB pipeline that imports an ECGsim export, aligns transmembrane potential with ECG leads, filters the signals, estimates activation timing, and presents the result in a Streamlit dashboard.
 
-![Sobreposição TMP versus ECG](01-ecgsim/analysis_export/overlay_first_node_lead.png)
+- Folder: [01-ecg-signal-processing](01-ecg-signal-processing/)
+- Evidence: source code, aligned export files, overlay plot, unit tests
+- Maturity: analysis pipeline; clinical validation is not claimed
 
-### 02 — Tomografia computadorizada
+![TMP versus ECG overlay](01-ecg-signal-processing/analysis_export/overlay_first_node_lead.png)
 
-Reconstrução de volume a partir de série DICOM de TC de crânio, com cortes ortogonais, projeção de máxima intensidade e isosuperfície 3D.
+### CT Medical Image Reconstruction
 
-- **Tecnologias:** Python, pydicom, NumPy, scikit-image, Matplotlib, PyVista
-- **Competências:** leitura DICOM, conversão para unidades Hounsfield, janelamento, marching cubes, visualização volumétrica
-- **Pasta:** [02-tomografia-computadorizada](02-tomografia-computadorizada/)
-- **Repositório individual:** [Lipezeraa397/02-tomografia-computadorizada](https://github.com/Lipezeraa397/02-tomografia-computadorizada)
+Python reconstruction of a CT volume from a DICOM series, with orthogonal slices, maximum-intensity projection, and a 3D isosurface.
 
-### 03 — Biopotenciais
+- Folder: [02-ct-medical-image-reconstruction](02-ct-medical-image-reconstruction/)
+- Evidence: reconstruction scripts and declared dependencies
+- Maturity: numerical reconstruction code; the DICOM series is not published in this repository
 
-Comparação entre ritmo sinusal e fibrilação atrial em ECG: filtragem passa-banda, detecção de picos R, intervalos RR, SDNN e espectro por FFT.
+### Analog Op-Amp Design and Layout
 
-- **Tecnologias:** Python, NumPy, Pandas, SciPy, Matplotlib
-- **Competências:** filtragem Butterworth de fase zero, detecção de QRS, variabilidade RR, análise espectral
-- **Pasta:** [03-biopotenciais](03-biopotenciais/)
-- **Repositório individual:** [Lipezeraa397/03-biopotenciais](https://github.com/Lipezeraa397/03-biopotenciais)
+Discrete BJT operational-amplifier studies in LTspice, a Simscape electrical-thermal model, MATLAB geometry calculations, and educational KLayout scripts with a generated GDS file.
 
-![Comparação temporal entre ritmo sinusal e fibrilação atrial](03-biopotenciais/outputs/figures/01_sinais_tempo.png)
+- Folder: [04-analog-opamp-design-and-layout](04-analog-opamp-design-and-layout/)
+- Evidence: schematics, simulation logs, MATLAB outputs, layout scripts, GDS
+- Maturity: simulation and educational layout; silicon fabrication is not claimed
 
-### 04 — AmpOp e layout de CI
+![LTspice op-amp schematic from Draft7](04-analog-opamp-design-and-layout/SimulacaoLT/Draft7.png)
 
-Projeto de amplificador operacional discreto com BJTs, simulações em LTspice e Simscape, dimensionamento de resistores, capacitor e transistores em MATLAB e geração de layout educacional no KLayout.
+### LDR-Based Relay Control
 
-- **Tecnologias:** LTspice, MATLAB, Simulink/Simscape, KLayout, Python
-- **Competências:** topologias de AmpOp, polarização por espelhos de corrente, compensação, regras geométricas de layout
-- **Pasta:** [04-ampop-layout-ci](04-ampop-layout-ci/)
-- **Repositório individual:** [Lipezeraa397/04-ampop-layout-ci](https://github.com/Lipezeraa397/04-ampop-layout-ci)
+Light-dependent relay circuit with LTspice simulation, KiCad schematic and PCB, a custom relay footprint, and a soldered prototype.
 
-![Circuito do AmpOp no LTspice](04-ampop-layout-ci/SimulacaoLT/Draft7.png)
+- Folder: [06-ldr-based-relay-control](06-ldr-based-relay-control/)
+- Evidence: simulation files, KiCad project, prototype photograph, fabrication notes
+- Maturity: designed, simulated, and assembled prototype; switching thresholds were not measured in the repository
 
-### 05 — Pisca-pisca
+![Assembled relay board](06-ldr-based-relay-control/Rel%C3%AACima.jpeg)
 
-Montagem discreta em placa de fenolite, com dois LEDs que se alternam, e caixa mecânica modelada em CAD e exportada em STEP.
+## Additional projects
 
-- **Tecnologias:** montagem em fenolite, soldagem, Fusion 360 / STEP
-- **Competências:** circuito oscilador discreto, fabricação artesanal de placa, integração eletromecânica
-- **Pasta:** [05-dpc-pisca-pisca](05-dpc-pisca-pisca/)
-- **Repositório individual:** [Lipezeraa397/05-dpc-pisca-pisca](https://github.com/Lipezeraa397/05-dpc-pisca-pisca)
+| Project | Folder | Maturity evidenced in the repository |
+|---|---|---|
+| ECG Rhythm Analysis | [03-ecg-rhythm-analysis](03-ecg-rhythm-analysis/) | Python analysis of synthetic sinus-rhythm and atrial-fibrillation demo signals |
+| Dual LED Flasher Prototype | [05-dual-led-flasher-prototype](05-dual-led-flasher-prototype/) | Hand-built board photographs and CAD enclosure files |
+| BJT Temperature Sensor and Readout | [07-bjt-temperature-sensor-and-readout](07-bjt-temperature-sensor-and-readout/) | LTspice simulation, resistor spreadsheet, and KiCad PCB; no assembled-board photograph |
+| Mechanical CAD Design | [08-mechanical-cad-design](08-mechanical-cad-design/) | Fusion 360 source and STEP export of a phone stand; no fabrication photograph |
+| Microelectronics Experimental Characterization | [09-microelectronics-experimental-characterization](09-microelectronics-experimental-characterization/) | Bench photographs and a current-mirror spreadsheet |
+| LM35 Analog Signal Conditioning | [10-lm35-analog-signal-conditioning](10-lm35-analog-signal-conditioning/) | LTspice, Simulink/Simscape, MATLAB sweep script, and bench spreadsheet |
 
-![Protótipo do pisca-pisca com um LED aceso](05-dpc-pisca-pisca/Pisca%20Pisca/Pisca1.jpeg)
+## Skills and tools evidenced by the repository
 
-### 06 — Relé foto-sensível
+- Digital filtering, event detection, and spectral analysis of ECG-like signals
+- DICOM loading, Hounsfield conversion, and volumetric visualization
+- Analog circuit simulation in LTspice
+- Simulink / Simscape Electrical models
+- Educational IC layout with KLayout and GDS export
+- KiCad schematic, custom footprint, and PCB layout
+- Bench assembly, soldering, and instrument photographs
+- Mechanical modeling and STEP export
+- Python pipelines with automated tests in the ECG project
 
-Circuito que comuta um relé conforme a iluminação medida por LDR, com simulação em LTspice, esquemático e PCB no KiCad e protótipo montado.
-
-- **Tecnologias:** LTspice, KiCad 9, LDR, transistores BC547/BC557, relé
-- **Competências:** condicionamento de sensor óptico, acionamento de carga indutiva, footprint próprio, fabricação de PCB
-- **Pasta:** [06-dpc-rele](06-dpc-rele/)
-- **Repositório individual:** [Lipezeraa397/06-dpc-rele](https://github.com/Lipezeraa397/06-dpc-rele)
-
-![Placa montada do circuito com relé](06-dpc-rele/RelêCima.jpeg)
-
-### 07 — Placa final: termômetro com ICL7107
-
-Condicionamento da tensão VBE de um transistor para leitura em conversor ICL7107, com simulação térmica no LTspice e projeto de PCB no KiCad.
-
-- **Tecnologias:** LTspice, KiCad 9, OP07, ICL7107, displays HDSP-7501
-- **Competências:** sensor de temperatura por junção PN, ganho e compensação de offset, conversão A/D com display, layout de placa mista
-- **Pasta:** [07-dpc-placa-final](07-dpc-placa-final/)
-- **Repositório individual:** [Lipezeraa397/07-dpc-placa-final](https://github.com/Lipezeraa397/07-dpc-placa-final)
-
-### 08 — Suporte de celular
-
-Peça mecânica modelada em CAD, disponível em formato nativo Fusion 360 e em STEP.
-
-- **Tecnologias:** Fusion 360, STEP AP214
-- **Competências:** modelagem de sólido, exportação neutra para fabricação
-- **Pasta:** [08-dpc-suporte-celular](08-dpc-suporte-celular/)
-- **Repositório individual:** [Lipezeraa397/08-dpc-suporte-celular](https://github.com/Lipezeraa397/08-dpc-suporte-celular)
-
-### 09 — Microeletrônica
-
-Três ensaios de bancada: resistor de grafite em celulose, inversor CMOS e família de espelhos de corrente com transistor array.
-
-- **Tecnologias:** multímetro, osciloscópio, gerador de funções, protoboard
-- **Competências:** resistência de filme, atraso e ganho de inversor CMOS, casamento de corrente, efeito Early, Widlar e Wilson
-- **Pasta:** [09-microeletronica](09-microeletronica/)
-- **Repositório individual:** [Lipezeraa397/09-microeletronica](https://github.com/Lipezeraa397/09-microeletronica)
-
-![Montagem do espelho de corrente simples](09-microeletronica/03-espelhos-corrente/Figura%202%20espelho%20simples.jpeg)
-
-### 10 — Prática 4: condicionamento do LM35
-
-Condicionamento da saída do LM35 com amplificadores operacionais, comparação entre topologias no LTspice e no Simulink, varredura de resistor no MATLAB e medições de bancada.
-
-- **Tecnologias:** LTspice, Simulink/Simscape, MATLAB, LM35
-- **Competências:** ganho e deslocamento de nível, subtrator, amplificador de instrumentação, confronto teoria–simulação–medida
-- **Pasta:** [10-pratica-4](10-pratica-4/)
-- **Repositório individual:** [Lipezeraa397/10-pratica-4](https://github.com/Lipezeraa397/10-pratica-4)
-
-## Competências técnicas
-
-- Aquisição e interpretação de sinais biomédicos e imagens DICOM
-- Filtragem digital, detecção de eventos e análise espectral
-- Modelagem e simulação de circuitos analógicos
-- Polarização com espelhos de corrente e estágios de AmpOp
-- Dimensionamento geométrico para layout de CI
-- Esquemático, footprint e PCB
-- Montagem, soldagem e medição em bancada
-- Modelagem mecânica e exportação STEP
-- Organização de pipeline reprodutível em Python, com testes automatizados no projeto ECGsim
-
-## Ferramentas e tecnologias
-
-| Categoria | Itens identificados nos arquivos |
+| Category | Items identified in project files |
 |---|---|
-| Linguagens | Python, MATLAB |
-| Bibliotecas Python | NumPy, Pandas, SciPy, Matplotlib, Streamlit, Plotly, pydicom, scikit-image, PyVista |
-| Simulação | LTspice, Simulink, Simscape Electrical |
-| Layout e PCB | KLayout, KiCad 9 |
-| CAD | Fusion 360, STEP |
-| Instrumentação | multímetro Minipa/Politerm, osciloscópios Tektronix TBS1000C e TDS2002B, gerador Politerm POL-40 |
-| Formatos de dados | CSV, MAT, DICOM, GDS, `.asc`, `.kicad_pcb`, `.slx` |
+| Languages | Python, MATLAB |
+| Python libraries | NumPy, Pandas, SciPy, Matplotlib, Streamlit, Plotly, pydicom, scikit-image, PyVista |
+| Simulation | LTspice, Simulink, Simscape Electrical |
+| Layout and PCB | KLayout, KiCad 9 |
+| CAD | Fusion 360, STEP AP214 |
+| Instruments visible in photographs | Minipa / Politerm multimeters, Tektronix TBS1000C and TDS2002B oscilloscopes, PQL-40 function generator |
 
-## Licença
+## License
 
-A licença MIT ainda não foi aplicada neste repositório. O nome do titular e a confirmação formal de autoria estão pendentes.
+No open-source license has been applied. Authorship, third-party rights, and a license choice remain pending.
 
-Materiais de terceiros permanecem com seus próprios direitos e não fazem parte desta publicação enquanto a origem e a permissão não forem confirmadas: rotinas e malhas do ECGsim, exemplos Simscape da MathWorks, figuras de TC/COVID-19, imagens ilustrativas de origem não confirmada e o roteiro fotografado da disciplina. As ferramentas LTspice, KiCad, KLayout, MATLAB e Fusion 360 também permanecem com as licenças dos respectivos fabricantes.
+Third-party materials keep their own rights and are not part of the published tree until origin and permission are confirmed: ECGsim helper routines and meshes, MathWorks Simscape examples, CT/COVID-19 figures, illustrative images of unconfirmed origin, and photographed course handouts. LTspice, KiCad, KLayout, MATLAB, and Fusion 360 remain under the licenses of their respective vendors.
 
-## Contato
+## Contact
 
-Os arquivos deste repositório não registram e-mail, telefone ou perfil profissional. Esses dados precisam ser acrescentados pelo autor antes da publicação.
-
-## Observação sobre a pasta 09
-
-A pasta correspondente aos ensaios de laboratório está nomeada `09-microeletronica`. O conteúdo é de microeletrônica experimental, não um conjunto genérico de relatórios de laboratório.
+The repository files do not record an email address, telephone number, or professional profile. Those details need to be added by the author before publication.
