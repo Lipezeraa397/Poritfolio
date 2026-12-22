@@ -89,12 +89,6 @@ Light-dependent relay circuit with LTspice simulation, KiCad schematic and PCB, 
 | CAD | Fusion 360, STEP AP214 |
 | Instruments visible in photographs | Minipa / Politerm multimeters, Tektronix TBS1000C and TDS2002B oscilloscopes, PQL-40 function generator |
 
-## License
-
-No open-source license has been applied. Authorship, third-party rights, and a license choice remain pending.
-
-Third-party materials keep their own rights and are not part of the published tree until origin and permission are confirmed: ECGsim helper routines and meshes, MathWorks Simscape examples, CT/COVID-19 figures, illustrative images of unconfirmed origin, and photographed course handouts. LTspice, KiCad, KLayout, MATLAB, and Fusion 360 remain under the licenses of their respective vendors.
-
 ## Contact
 
 The repository files do not record an email address, telephone number, or professional profile. Those details need to be added by the author before publication.
