@@ -1,0 +1,6 @@
+slprj/
+*_grt_rtw/
+*.log
+*.raw
+.DS_Store
+Thumbs.db

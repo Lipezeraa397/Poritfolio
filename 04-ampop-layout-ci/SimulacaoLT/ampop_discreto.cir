@@ -1,0 +1,91 @@
+* AMPLIFICADOR OPERACIONAL DISCRETO - BC547 / BC557
+* Alimentacao: +10V / -10V
+* Configuracao: BUFFER (GANHO = 1)
+
+**************
+* FONTES
+**************
+VCC   VCC   0    DC 10
+VEE   VEE   0    DC -10
+
+**************
+* SINAL DE ENTRADA
+**************
+VIN   INP   0    SINE(0 0.2 1k)
+
+**************
+* PAR DIFERENCIAL
+**************
+Q1    N1   INP   NTAIL   BC547
+Q2    N2   NFB   NTAIL   BC547
+
+**************
+* RESISTORES DE COLETOR
+**************
+R1    VCC   N1   10k
+R2    VCC   N2   10k
+
+**************
+* RESISTOR DE CAUDA
+**************
+RTAIL NTAIL VEE  3.3k
+
+**************
+* ESPELHO DE CORRENTE PNP
+**************
+Q3    N1   N1   VCC   BC557   ; transistor de referencia (base = coletor)
+Q4    N2   N1   VCC   BC557   ; transistor espelhado
+
+**************
+* SEGUNDA ETAPA DE GANHO (VAS)
+**************
+Q5    VASB  N2   VASE   BC547
+R6    VCC   VASB 4.7k
+
+**************
+* COMPENSACAO DE MILLER
+**************
+Ccomp  VASB  N2   10p
+
+**************
+* ESTAGIO DE SAIDA PUSH-PULL CLASSE AB
+**************
+D1    VDRV  VDRV2 DIO
+D2    VDRV2 VDRV3 DIO
+
+RB1   VDRV3 VASE  100
+RB2   VDRV3 VASE  100
+
+Q6    VOUT  VDRV3 VCC   BC557
+Q7    VOUT  VDRV3 VEE   BC547
+
+RE1   VOUT  0     4.7
+RE2   VOUT  0     4.7
+
+**************
+* REALIMENTACAO (BUFFER)
+**************
+RFB   VOUT  NFB   1m
+
+**************
+* CARGA
+**************
+RL    VOUT  0    10k
+
+**************
+* MODELOS
+**************
+.model BC547 NPN(IS=1e-14 BF=200 VAF=100)
+.model BC557 PNP(IS=1e-14 BF=200 VAF=100)
+.model DIO D(IS=1e-15)
+
+**************
+* ANALISE
+**************
+.tran 0 20m 0 10u
+.control
+run
+plot V(INP) V(VOUT)
+.endc
+
+.end

@@ -1,0 +1,14 @@
+# Dependencias base (CPU)
+-r requirements.txt
+
+# GPU CUDA: o PyPI "torch" por defeito e frequentemente CPU-only.
+# Instale um wheel COM CUDA a partir do gerador oficial (alinhe cu118/cu121/cu124 ao driver):
+#   https://pytorch.org/get-started/locally/
+# Exemplo (CUDA 12.1):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+#
+# Alternativa: CuPy (motor ECGSIM_VECTOR_ENGINE=cupy ou fallback se torch sem CUDA)
+#   pip install cupy-cuda12x
+#
+# Nota: o passa-baixa SciPy (filtfilt) neste projeto permanece na CPU; a GPU acelera
+# sobretudo a normalizacao (preprocess) e a derivada em detect_activation (torch CUDA).

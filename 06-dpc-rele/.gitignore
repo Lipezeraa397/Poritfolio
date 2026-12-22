@@ -1,0 +1,11 @@
+*-backups/
+fp-info-cache
+*.raw
+*.kicad_pro-bak
+\#auto_saved_files\#
+.DS_Store
+Thumbs.db
+
+# Terceiros: roteiro da disciplina UTFPR
+PlacaPedrao/WhatsApp Image 2025-05-20 at 3.49.59 PM.jpeg
+PlacaPedrao/3194c204-9a64-4aae-8098-860bab107527.jfif

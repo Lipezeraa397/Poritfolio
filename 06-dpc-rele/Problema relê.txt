@@ -1,0 +1,4 @@
+Problemas
+	Problemana concepção da organização do circuito na placa, a organização dos componentes não ficou correta para facilitar a soldagem dos próprios
+	Problema no footprint utilizado para os transistores, em vez de se utilizar o footprint do tipo aranha, se utilizou um footprint onde todas os terminais ficam um lado do outro
+	Problema na soldagem, utilizou-se o ferro de solda muito quente, fazendo com que quando fosse preciso resoldar algum componente várias vezes devido a prática de solda dos alunos, ocorreu de trilhas da placa serem arrancadas

@@ -1,0 +1,55 @@
+Arquitetura geral do amplificador
+	1 - Gerador de corrente de referência (Iref) - usando fonte de Wildar
+	2 - Espelho de corrente simples + wilson
+	3 - Par diferencial de entrada 
+	4 - VAS - amplificador de tensão
+	5 - Saída classe AB simples 
+
+Especificações
+	Alimentação 15V
+	Transistor; BC547
+
+1 - Espelho de corrente Wildlar
+	Gera uma corrente baixa e estável
+
+2 - Espelho de corrente wilson
+	O wilson tem melhor rejeição ao efeito Early, mas exije maior tensão para saturar
+| Característica              | Espelho simples | Wilson             |
+| --------------------------- | --------------- | ------------------ |
+| Precisão                    | baixa           | **alta**           |
+| Dependência de β            | grande          | **pequena**        |
+| Efeito Early                | forte           | **muito reduzido** |
+| Tensão de compliance mínima | 0,2–0,3 V       | **~0,9 V** (maior) |
+| Corrente mínima estável     | média           | **excelente**      |
+
+3 - Estágio amplificador com par diferencial polarizado por espelho de corrente de wilson, aumento de CMRR (usar de entrada)
+
+4 - seguidor emissor (usar de saida)
+    emissor comum (cuidado com desacoplamento)
+
+5 - 
+
+Teste X
+ 	Polarização com fonte de corrente IBIAS
+		Circuito mais estável
+		Define o ponto de operação dos transistores
+		Ganho diferencial, linearidade e consumo de potência
+	Estágio de entrada (EC)
+		Alto ganho
+	Segundo estágio (CC)
+		Impedância de saida baixa		
+		Alta impedância de entrada, ligada a saida do EC para que ele funcione
+	Terceiro Estágio (Par diferencial)
+		Eleva o ganho total
+		Reduz a distorção
+		
+
+Teste
+	Entrada par diferencial
+	Como polarizar o espelho de corrente (decidir)
+	Saida tem que ganho alto (usar emissor comum)
+	Testar o amp op como comprador 
+	Testar o slew rate (colocar a entrada como degrau e ver tempo de subida mV/s)
+	Como buffer testar por ultimo (diferença de entrada e saida)
+	Testar como op amp
+	Bc357

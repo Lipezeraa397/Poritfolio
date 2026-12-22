@@ -1,0 +1,7 @@
+.cursor/
+LICENSE
+.DS_Store
+Thumbs.db
+.env
+.git-local-repo/
+

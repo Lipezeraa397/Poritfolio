@@ -1,0 +1,8 @@
+*-backups/
+fp-info-cache
+*.raw
+*.op.raw
+*.kicad_pro-bak
+\#auto_saved_files\#
+.DS_Store
+Thumbs.db

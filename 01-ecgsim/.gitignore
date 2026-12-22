@@ -1,0 +1,21 @@
+.venv/
+venv/
+.env
+.cursor/
+*.ECGsimcase
+ECGsim/
+*.exe
+*.dll
+*.zip
+.DS_Store
+Thumbs.db
+
+# Terceiros: origem e permissão de publicação ainda não confirmadas
+matlab/readECGsim.m
+matlab/loadmat.m
+matlab/loadtri.m
+matlab/private/
+Geometric Files/
+MCG/
+Docs-entrega/
+PDFs/

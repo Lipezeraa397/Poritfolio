@@ -1,0 +1,13 @@
+*.raw
+*.op.raw
+*.exe
+__pycache__/
+*.pyc
+slprj/
+.DS_Store
+Thumbs.db
+
+# Terceiros: exemplos MathWorks
+AudioPowerAmplifier/
+ClassERFAmplifier/
+DifferentialPairAmplifier/

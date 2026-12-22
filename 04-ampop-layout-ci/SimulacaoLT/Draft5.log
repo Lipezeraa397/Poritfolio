@@ -1,0 +1,19 @@
+LTspice 24.0.9 for Windows
+Circuit: * Draft5.asc
+Start Time: Thu Dec  4 16:17:56 2025
+Warning: Multiple definitions of model "2scr375p" Type: BJT
+Warning: Multiple definitions of model "bc857b" Type: BJT
+Warning: Multiple definitions of model "bc847c" Type: BJT
+Warning: Multiple definitions of model "bc847b" Type: BJT
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = modified trap
+WARNING: Less than two connections to node nc_01.  This node is used by q3.
+WARNING: Less than two connections to node nc_02.  This node is used by q6.
+WARNING: Less than two connections to node nc_03.  This node is used by q12.
+WARNING: Less than two connections to node n017.  This node is used by q13.
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.225 seconds.
+

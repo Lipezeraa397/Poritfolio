@@ -1,0 +1,21 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -80 -72 80 72
+WINDOW 0 0 -72 Bottom 2
+SYMATTR Prefix AmpOpTeste
+SYMATTR Value AmpOpTeste
+PIN -80 -48 LEFT 8
+PINATTR PinName IN+
+PINATTR SpiceOrder 1
+PIN -80 -16 LEFT 8
+PINATTR PinName IN-
+PINATTR SpiceOrder 2
+PIN -80 16 LEFT 8
+PINATTR PinName VCC
+PINATTR SpiceOrder 3
+PIN -80 48 LEFT 8
+PINATTR PinName VEE
+PINATTR SpiceOrder 4
+PIN 80 0 RIGHT 8
+PINATTR PinName Vout
+PINATTR SpiceOrder 5

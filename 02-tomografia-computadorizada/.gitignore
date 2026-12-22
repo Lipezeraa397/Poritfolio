@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.npy
+*.npz
+*.zip
+*.pptx
+*.mkv
+*.mov
+*.gif
+CT_COVID/
+CT_NonCOVID/
+GIFs/
+.DS_Store
+Thumbs.db
+
+# Terceiros: origem e permissão de publicação ainda não confirmadas
+Computed Tomography (CT) Diagnosis of COVID-19/
+d777ed0952e94d1132069de60e91d036.jpg
+ressonancia-magnetica-da-face.jpg
+output/

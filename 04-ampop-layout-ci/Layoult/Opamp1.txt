@@ -1,0 +1,265 @@
+# opamp_full_with_AB.py
+# KLayout 0.27 - SKY130-style educational layout with full connections:
+# differential pair, active load, resistors (10k), diodes D1/D2, class-AB output stage.
+# Saves: opamp_full_with_AB.gds
+#
+# How to use:
+# Tools -> Macro Development -> New -> Plain Python file (.py)
+# Paste this file, Run ▶
+
+import pya
+
+# -----------------------
+# Layout setup
+# -----------------------
+layout = pya.Layout()
+layout.dbu = 0.001  # layout DBU (1 unit = 1 nm)
+top = layout.create_cell("OPAMP_FULL_AB")
+
+# -----------------------
+# Layers (SKY130-like educational mapping)
+# -----------------------
+L_ACTIVE   = layout.layer(65, 20)   # active/diffusion
+L_POLY1    = layout.layer(66, 20)   # poly1 (gates, bottom plate)
+L_POLY2    = layout.layer(66, 44)   # poly2 (top plate / different datatype)
+L_CONTACT  = layout.layer(67, 44)   # contacts (licon)
+L_METAL1   = layout.layer(68, 20)   # metal1
+L_METAL2   = layout.layer(69, 20)   # metal2
+L_TEXT     = layout.layer(10, 0)    # text/labels
+
+# -----------------------
+# Basic drawing helpers
+# -----------------------
+def rect(layer, x, y, w, h):
+    top.shapes(layer).insert(pya.Box(int(x), int(y), int(x + w), int(y + h)))
+
+def draw_path(layer, pts, width=200):
+    pts_list = [pya.Point(int(px), int(py)) for (px, py) in pts]
+    top.shapes(layer).insert(pya.Path(pts_list, int(width)))
+
+def text(s, x, y):
+    top.shapes(L_TEXT).insert(pya.Text(s, pya.Trans(int(x), int(y))))
+
+def contact(x, y, size=120):
+    half = int(size // 2)
+    rect(L_CONTACT, int(x - half), int(y - half), size, size)
+
+# -----------------------
+# Primitives (MOS, resistor, diode, pad)
+# -----------------------
+def draw_nmos(x, y, active_w=800, active_h=520, gate_w=140, name="NMOS"):
+    x = int(x); y = int(y)
+    rect(L_ACTIVE, x, y, active_w, active_h)
+    gx = x + active_w//2 - gate_w//2
+    rect(L_POLY1, gx, y - 80, gate_w, active_h + 160)
+    sx = x + 80
+    dx = x + active_w - 80
+    cy = y + active_h//2
+    contact(sx, cy)
+    contact(dx, cy)
+    rect(L_METAL1, sx - 70, cy - 100, 140, 200)  # metal over S
+    rect(L_METAL1, dx - 70, cy - 100, 140, 200)  # metal over D
+    rect(L_METAL1, gx + gate_w//2 - 60, y - 140, 120, 60)  # gate contact
+    text(name, x + active_w//2 - 50, y + active_h + 160)
+
+def draw_pmos(x, y, active_w=800, active_h=520, gate_w=140, name="PMOS"):
+    x = int(x); y = int(y)
+    # well outline (visual)
+    rect(L_ACTIVE, x - 60, y - 60, active_w + 120, active_h + 120)
+    rect(L_ACTIVE, x, y, active_w, active_h)
+    gx = x + active_w//2 - gate_w//2
+    rect(L_POLY1, gx, y - 80, gate_w, active_h + 160)
+    sx = x + 80
+    dx = x + active_w - 80
+    cy = y + active_h//2
+    contact(sx, cy)
+    contact(dx, cy)
+    rect(L_METAL1, sx - 70, cy - 100, 140, 200)
+    rect(L_METAL1, dx - 70, cy - 100, 140, 200)
+    rect(L_METAL1, gx + gate_w//2 - 60, y - 140, 120, 60)
+    text(name, x + active_w//2 - 50, y + active_h + 160)
+
+def draw_poly_resistor(x, y, length=1000, height=220, segments=6, name="Rpoly"):
+    x = int(x); y = int(y)
+    seg_len = max(1, length // segments)
+    cur_x = x
+    up = True
+    for i in range(segments):
+        if up:
+            rect(L_POLY1, cur_x, y, seg_len, height)
+        else:
+            rect(L_POLY1, cur_x, y - height, seg_len, height)
+        cur_x += seg_len
+        up = not up
+    # terminals & metal overlays
+    contact(x - 120, y + height//2)
+    contact(x + length + 120, y + height//2)
+    rect(L_METAL1, x - 190, y + height//2 - 120, 140, 240)
+    rect(L_METAL1, x + length + 60, y + height//2 - 120, 140, 240)
+    text(name, x + length//2 - 40, y + height + 160)
+
+def draw_diode(x, y, w=200, h=120, name="D"):
+    """
+    Simplified diode: diffusion rectangle + contact + metal.
+    Orientation: anode at left contact, cathode at right contact (visual).
+    """
+    x = int(x); y = int(y)
+    rect(L_ACTIVE, x, y, w, h)
+    contact(x + 30, y + h//2)
+    contact(x + w - 30, y + h//2)
+    # cathode metal strip
+    rect(L_METAL1, x + w//2 - 40, y + h//2 - 60, w//2 + 40, 40)
+    text(name, x + w//2 - 20, y + h + 80)
+
+def draw_poly_poly_cap(x, y, w=600, h=360, spacing=32, name="Cpoly"):
+    x = int(x); y = int(y)
+    rect(L_POLY1, x, y, w, h)  # bottom plate
+    rect(L_POLY2, x + spacing, y + spacing, w - 2*spacing, h - 2*spacing)  # top plate
+    contact(x + 60, y + h//2); contact(x + w - 60, y + h//2)
+    rect(L_METAL1, x + 30, y + h//2 - 120, 120, 240)
+    rect(L_METAL1, x + w - 150, y + h//2 - 120, 120, 240)
+    text(name, x + w//2 - 50, y + h + 140)
+
+def draw_pad(x, y, w=1400, h=1000, name="PAD"):
+    x = int(x); y = int(y)
+    rect(L_METAL1, x, y, w, h)
+    contact(x + w//2, y + h//2, size=200)
+    text(name, x + w//2 - 140, y + h + 140)
+
+# -----------------------
+# Routing helpers
+# -----------------------
+def route_metal1(points, width=280):
+    draw_path(L_METAL1, points, width)
+
+def route_metal2(points, width=500):
+    draw_path(L_METAL2, points, width)
+
+# -----------------------
+# Place components (coordinates chosen for clarity / wiring)
+# -----------------------
+ox = 1000
+oy = 1000
+
+# Differential pair (NFET left, NFET right)
+draw_nmos(ox + 0, oy + 0, name="Q8_NFET_L")
+draw_nmos(ox + 1200, oy + 0, name="Q7_NFET_R")
+
+# Active load (PFET mirror) - placed above diff pair
+draw_pmos(ox + 0, oy + 920, name="Q5_PFET_L")
+draw_pmos(ox + 1200, oy + 920, name="Q6_PFET_R")
+
+# Tail resistor (R3 in original) - make it poly with big value labelled 400k
+draw_poly_resistor(ox - 900, oy + 300, length=900, height=240, segments=8, name="R3_400k")
+
+# Load resistors 10k (R4 and R5) on collectors/outputs of differential stage
+# Visual: place near PFETs
+draw_poly_resistor(ox + 580, oy + 920, length=700, height=200, segments=6, name="R4_10k")
+draw_poly_resistor(ox + 1780, oy + 920, length=700, height=200, segments=6, name="R5_10k")
+
+# Miller capacitor (poly-poly)
+draw_poly_poly_cap(ox + 500, oy + 640, w=520, h=320, spacing=36, name="C1_33p")
+
+# Diodos D1 and D2 (bias diodes for AB stage)
+draw_diode(ox + 2400, oy + 900, w=300, h=160, name="D1")
+draw_diode(ox + 2400, oy + 760, w=300, h=160, name="D2")
+
+# Output stage (Class-AB): a PFET on top and NFET at bottom (push-pull)
+draw_pmos(ox + 2600, oy + 240, name="Q1_PFET_OUT")
+draw_nmos(ox + 2600, oy + 920, name="Q2_NFET_OUT")
+
+# Small bias resistors near AB (R1 and R2 10k) for gate networks
+draw_poly_resistor(ox + 2200, oy + 680, length=600, height=180, segments=5, name="R1_10k")
+draw_poly_resistor(ox + 2200, oy + 820, length=600, height=180, segments=5, name="R2_10k")
+
+# Output pad
+draw_pad(ox + 3800, oy + 600, w=1800, h=1200, name="VOUT")
+
+# Power pads
+draw_pad(ox - 2200, oy + 2200, w=1400, h=1200, name="VDD_+10V")
+draw_pad(ox - 2200, oy - 1400, w=1400, h=1200, name="VSS_-10V")
+
+# Input pads
+draw_pad(ox - 2200, oy + 200, w=900, h=700, name="VIN+")
+draw_pad(ox - 2200, oy + 1100, w=900, h=700, name="VIN-")
+
+# -----------------------
+# Electrical connections (Metal1) - logical wiring according to op-amp topology
+# -----------------------
+
+# Inputs to gates of differential pair
+# Vin+ -> gate of left NFET
+route_metal1([(ox - 2200 + 450, oy + 200 + 350), (ox - 2200 + 900, oy + 200 + 350),
+              (ox + 400, oy + 260)], width=240)
+# connect to left NFET gate (approx location)
+route_metal1([(ox + 400, oy + 260), (ox + 450, oy + 260)], width=220)  # gate line to NFET_L
+
+# Vin- -> gate of right NFET
+route_metal1([(ox - 2200 + 450, oy + 1100 + 350), (ox - 2200 + 900, oy + 1100 + 350),
+              (ox + 1600, oy + 260)], width=240)
+route_metal1([(ox + 1600, oy + 260), (ox + 1550, oy + 260)], width=220)  # gate to NFET_R
+
+# Differential drains (to PFET loads and resistors R4/R5)
+# Left drain (NFET_L drain) up to PFET_L drain/load
+route_metal1([(ox + 450, oy + 500), (ox + 450, oy + 800), (ox + 750, oy + 920)], width=260)
+# connect to R4_10k top
+route_metal1([(ox + 750, oy + 920), (ox + 880, oy + 930)], width=200)
+
+# Right drain
+route_metal1([(ox + 1650, oy + 500), (ox + 1650, oy + 800), (ox + 1950, oy + 920)], width=260)
+route_metal1([(ox + 1950, oy + 920), (ox + 2020, oy + 930)], width=200)
+
+# Active load connections (PFET gates forming mirror)
+# PFET left gate tied to PFET right drain (mirror)
+route_metal1([(ox + 600, oy + 900), (ox + 1200, oy + 920)], width=220)
+
+# Tail resistor (R3_400k) connects to negative supply (VSS)
+route_metal1([(ox - 900 + 50, oy + 300), (ox - 2200 + 700, oy - 1400 + 600)], width=300)  # to VSS pad approx
+
+# Miller capacitor between gain node (left node) and gate of second stage (approx)
+route_metal1([(ox + 730, oy + 760), (ox + 1000, oy + 760)], width=240)
+route_metal1([(ox + 1000, oy + 760), (ox + 1400, oy + 760)], width=240)
+
+# Routing to AB stage: take differential output (right side) to AB bias network (via R1,R2 and diodes)
+route_metal1([(ox + 2020, oy + 930), (ox + 2200, oy + 820)], width=220)  # right node -> R2 -> diode
+route_metal1([(ox + 880, oy + 930), (ox + 2200, oy + 680)], width=220)   # left node  -> R1 -> diode
+
+# R1 and R2 to diode D2/D1
+route_metal1([(ox + 2200, oy + 680), (ox + 2400, oy + 820)], width=200)  # R1 -> D2 region
+route_metal1([(ox + 2200, oy + 820), (ox + 2400, oy + 900)], width=200)  # R2 -> D1 region
+
+# Diodes form bias pair between AB transistor gates
+route_metal1([(ox + 2400 + 300, oy + 820), (ox + 2600 + 80, oy + 820)], width=200)  # D2 -> bias to PFET_out gate
+route_metal1([(ox + 2400 + 300, oy + 900), (ox + 2600 + 80, oy + 980)], width=200)  # D1 -> bias to NFET_out gate
+
+# Connect diodes to AB gates
+route_metal1([(ox + 2600 + 80, oy + 820), (ox + 2600 + 450, oy + 820)], width=240)  # to PFET_out gate
+route_metal1([(ox + 2600 + 80, oy + 980), (ox + 2600 + 450, oy + 980)], width=240)  # to NFET_out gate
+
+# Connect AB output transistors drains to VOUT pad
+route_metal1([(ox + 2600 + 450, oy + 760), (ox + 3700, oy + 760), (ox + 4400, oy + 1000)], width=320)
+
+# Power rails: VDD (+10V) to PFETs and VSS (-10V) to NFET tail
+route_metal1([(ox - 2200 + 700, oy + 2200 + 600), (ox + 3000, oy + 2200 + 600)], width=500)  # VDD trunk
+route_metal1([(ox - 2200 + 700, oy - 1400 + 600), (ox + 3000, oy - 1400 + 600)], width=500)  # VSS trunk
+
+# Quick connections: inputs to pads (visual)
+route_metal1([(ox - 2200 + 450, oy + 200 + 350), (ox - 2200 + 450, oy + 200 + 50)], width=200)
+route_metal1([(ox - 2200 + 450, oy + 1100 + 350), (ox - 2200 + 450, oy + 1100 + 50)], width=200)
+
+# Ground (VSS) connection to tail resistor end
+route_metal1([(ox - 900 + 50, oy + 300), (ox - 2200 + 700, oy - 1400 + 600)], width=300)
+
+# -----------------------
+# Labels / Legend
+# -----------------------
+text("OPAMP simplified SKY130-style - full connections & AB output (educational)", ox - 400, oy + 3400)
+text("Resistors labeled (10k where indicated). D1/D2 diode pair biases AB stage.", ox - 400, oy + 3560)
+
+# -----------------------
+# Finalize and save GDS
+# -----------------------
+gds_name = "opamp_full_with_AB.gds"
+top.flatten(True)
+layout.write(gds_name)
+print("SUCESSO: GDS gerado ->", gds_name)

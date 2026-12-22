@@ -1,0 +1,256 @@
+# opamp_framework_C_organized.py
+# KLayout 0.27 - SKY130-like educational framework (Padrão C - organizado, células separadas)
+# - Cada componente é uma célula (NFET, PFET, Rpoly, DIODE, C_PPP, PAD)
+# - Células instanciadas em TOP; roteamento feito em TOP
+# - GDS salvo automaticamente: opamp_framework_C_organized.gds
+#
+# Use: Tools -> Macro Development -> New -> Plain Python file (.py) -> Paste -> Run
+
+import pya
+
+# -----------------------
+# Layout setup
+# -----------------------
+layout = pya.Layout()
+layout.dbu = 0.001  # 1 unit = 1 nm (educational)
+top = layout.create_cell("TOP")
+
+# Layer map (educational SKY130-like)
+L_ACTIVE   = layout.layer(65, 20)
+L_POLY1    = layout.layer(66, 20)
+L_POLY2    = layout.layer(66, 44)
+L_CONTACT  = layout.layer(67, 44)
+L_METAL1   = layout.layer(68, 20)
+L_METAL2   = layout.layer(69, 20)
+L_TEXT     = layout.layer(10, 0)
+
+# Quick helpers
+def rect(cell, layer, x, y, w, h):
+    cell.shapes(layer).insert(pya.Box(int(x), int(y), int(x + w), int(y + h)))
+
+def path_insert(cell, layer, pts, width=200):
+    pts_list = [pya.Point(int(px), int(py)) for (px, py) in pts]
+    cell.shapes(layer).insert(pya.Path(pts_list, int(width)))
+
+def text_insert(cell, s, x, y):
+    cell.shapes(L_TEXT).insert(pya.Text(s, pya.Trans(int(x), int(y))))
+
+def contact_insert(cell, x, y, size=120):
+    half = int(size//2)
+    rect(cell, L_CONTACT, int(x-half), int(y-half), size, size)
+
+# -----------------------
+# Create component cells
+# -----------------------
+
+# NFET cell
+nfet_cell = layout.create_cell("NFET")
+def build_nfet(cell, name="NFET", active_w=800, active_h=520, gate_w=140):
+    x = 0; y = 0
+    rect(cell, L_ACTIVE, x, y, active_w, active_h)
+    gx = x + active_w//2 - gate_w//2
+    rect(cell, L_POLY1, gx, y - 80, gate_w, active_h + 160)
+    sx = x + 80; dx = x + active_w - 80; cy = y + active_h//2
+    contact_insert(cell, sx, cy); contact_insert(cell, dx, cy)
+    rect(cell, L_METAL1, sx - 70, cy - 100, 140, 200)
+    rect(cell, L_METAL1, dx - 70, cy - 100, 140, 200)
+    rect(cell, L_METAL1, gx + gate_w//2 - 60, y - 140, 120, 60)
+    text_insert(cell, name, x + active_w//2 - 80, y + active_h + 150)
+build_nfet(nfet_cell, "NFET")
+
+# PFET cell
+pfet_cell = layout.create_cell("PFET")
+def build_pfet(cell, name="PFET", active_w=800, active_h=520, gate_w=140):
+    x = 0; y = 0
+    rect(cell, L_ACTIVE, x - 60, y - 60, active_w + 120, active_h + 120)  # visual well
+    rect(cell, L_ACTIVE, x, y, active_w, active_h)
+    gx = x + active_w//2 - gate_w//2
+    rect(cell, L_POLY1, gx, y - 80, gate_w, active_h + 160)
+    sx = x + 80; dx = x + active_w - 80; cy = y + active_h//2
+    contact_insert(cell, sx, cy); contact_insert(cell, dx, cy)
+    rect(cell, L_METAL1, sx - 70, cy - 100, 140, 200)
+    rect(cell, L_METAL1, dx - 70, cy - 100, 140, 200)
+    rect(cell, L_METAL1, gx + gate_w//2 - 60, y - 140, 120, 60)
+    text_insert(cell, name, x + active_w//2 - 80, y + active_h + 150)
+build_pfet(pfet_cell, "PFET")
+
+# Rpoly cell
+rpoly_cell = layout.create_cell("Rpoly")
+def build_rpoly(cell, name="Rpoly", length=1000, height=220, segments=6):
+    x = 0; y = 0
+    seg_len = max(1, length // segments)
+    cur_x = x
+    up = True
+    for i in range(segments):
+        if up:
+            rect(cell, L_POLY1, cur_x, y, seg_len, height)
+        else:
+            rect(cell, L_POLY1, cur_x, y - height, seg_len, height)
+        cur_x += seg_len
+        up = not up
+    contact_insert(cell, x - 120, y + height//2)
+    contact_insert(cell, x + length + 120, y + height//2)
+    rect(cell, L_METAL1, x - 190, y + height//2 - 120, 140, 240)
+    rect(cell, L_METAL1, x + length + 60, y + height//2 - 120, 140, 240)
+    text_insert(cell, name, x + length//2 - 40, y + height + 160)
+build_rpoly(rpoly_cell, "Rpoly")
+
+# Diode cell (simple diffusion diode)
+diode_cell = layout.create_cell("DIODE")
+def build_diode(cell, name="DIODE", w=200, h=120):
+    x = 0; y = 0
+    rect(cell, L_ACTIVE, x, y, w, h)
+    contact_insert(cell, x + 30, y + h//2)
+    contact_insert(cell, x + w - 30, y + h//2)
+    rect(cell, L_METAL1, x + w//2 - 40, y + h//2 - 60, w//2 + 40, 40)
+    text_insert(cell, name, x + w//2 - 20, y + h + 80)
+build_diode(diode_cell, "DIODE")
+
+# Poly-Poly capacitor cell
+cpp_cell = layout.create_cell("C_PPP")
+def build_cpp(cell, name="C_PPP", w=800, h=520, spacing=36):
+    x = 0; y = 0
+    rect(cell, L_POLY1, x, y, w, h)
+    rect(cell, L_POLY2, x + spacing, y + spacing, w - 2*spacing, h - 2*spacing)
+    contact_insert(cell, x + 60, y + h//2); contact_insert(cell, x + w - 60, y + h//2)
+    rect(cell, L_METAL1, x + 30, y + h//2 - 120, 120, 240)
+    rect(cell, L_METAL1, x + w - 150, y + h//2 - 120, 120, 240)
+    text_insert(cell, name, x + w//2 - 80, y + h + 160)
+build_cpp(cpp_cell, "C_PPP")
+
+# Pad cell
+pad_cell = layout.create_cell("PAD")
+def build_pad(cell, name="PAD", w=1400, h=1000):
+    x = 0; y = 0
+    rect(cell, L_METAL1, x, y, w, h)
+    contact_insert(cell, x + w//2, y + h//2, size=220)
+    text_insert(cell, name, x + w//2 - 140, y + h + 160)
+build_pad(pad_cell, "PAD")
+
+# -----------------------
+# Instance components in TOP in an organized grid
+# -----------------------
+# Coordinates grid spacing
+grid_x = 1200
+grid_y = 1000
+origin_x = 1200
+origin_y = 1200
+
+def inst(cell_name, x, y):
+    c = layout.cell(cell_name)
+    if c is None:
+        raise ValueError("Cell %s not found" % cell_name)
+    inst = pya.CellInstArray(c.cell_index(), pya.Trans(pya.Trans.R0, int(x), int(y)))
+    top.insert(inst)
+    return inst
+
+# instantiate differential pair (NFETs)
+inst("NFET", origin_x + 0*grid_x, origin_y + 0*grid_y)    # NFET left
+inst("NFET", origin_x + 1*grid_x + 100, origin_y + 0*grid_y)  # NFET right
+
+# instantiate PFET load pair above
+inst("PFET", origin_x + 0*grid_x, origin_y - 1*grid_y - 100) # PFET left
+inst("PFET", origin_x + 1*grid_x + 100, origin_y - 1*grid_y - 100) # PFET right
+
+# instantiate resistors (R3 tail, R4 R5 loads)
+inst("Rpoly", origin_x - 1*grid_x - 400, origin_y + int(0.3*grid_y))  # R3 tail (visual)
+inst("Rpoly", origin_x + int(0.5*grid_x), origin_y - 1*grid_y - 200)  # R4 load near PFET left
+inst("Rpoly", origin_x + int(1.5*grid_x), origin_y - 1*grid_y - 200)  # R5 load near PFET right
+
+# instantiate Miller capacitor
+inst("C_PPP", origin_x + int(0.45*grid_x), origin_y + int(0.6*grid_y))
+
+# instantiate diodes
+inst("DIODE", origin_x + 3*grid_x - 100, origin_y + int(0.1*grid_y))  # D1
+inst("DIODE", origin_x + 3*grid_x - 100, origin_y - int(0.15*grid_y)) # D2
+
+# AB output devices
+inst("PFET", origin_x + 3*grid_x + 300, origin_y - int(0.8*grid_y))  # PFET_out (top)
+inst("NFET", origin_x + 3*grid_x + 300, origin_y + int(0.6*grid_y)) # NFET_out (bottom)
+
+# small bias resistors for AB
+inst("Rpoly", origin_x + 2*grid_x + 200, origin_y + int(0.05*grid_y))
+inst("Rpoly", origin_x + 2*grid_x + 200, origin_y + int(0.35*grid_y))
+
+# pads (VDD, VSS, VIN+, VIN-, VOUT)
+inst("PAD", origin_x - 3*grid_x - 400, origin_y + 3*grid_y, )  # VDD position (left-top)
+inst("PAD", origin_x - 3*grid_x - 400, origin_y - 3*grid_y)    # VSS (left-bottom)
+inst("PAD", origin_x - 3*grid_x - 400, origin_y + 0*grid_y)    # VIN+
+inst("PAD", origin_x - 3*grid_x - 400, origin_y + 1*grid_y)    # VIN-
+inst("PAD", origin_x + 4*grid_x + 800, origin_y + 0*grid_y)    # VOUT pad (right)
+
+# -----------------------
+# Routing in TOP (metal traces) - organized wiring
+# -----------------------
+# helper to draw metal1 polyline
+def route_m1(pts, width=280):
+    path_insert(top, L_METAL1, pts, width)
+
+def route_m2(pts, width=500):
+    path_insert(top, L_METAL2, pts, width)
+
+# Example connections (visual/logical)
+# Inputs to NFET gates (VIN pads -> gates)
+route_m1([
+    (origin_x - 3*grid_x - 400 + 700, origin_y + 0*grid_y + 500),  # VIN+ pad center-ish
+    (origin_x - 1000, origin_y + 0*grid_y + 500),
+    (origin_x + 400, origin_y + 260)
+], width=220)
+
+route_m1([
+    (origin_x - 3*grid_x - 400 + 700, origin_y + 1*grid_y + 500),  # VIN- pad center-ish
+    (origin_x - 1000, origin_y + 1*grid_y + 500),
+    (origin_x + 1600, origin_y + 260)
+], width=220)
+
+# Differential drains -> load resistors and PFET drains
+route_m1([(origin_x + 450, origin_y + 500), (origin_x + 450, origin_y + 800), (origin_x + 650, origin_y - 200)], width=260)
+route_m1([(origin_x + 1650, origin_y + 500), (origin_x + 1650, origin_y + 800), (origin_x + 1850, origin_y - 200)], width=260)
+
+# PFET mirror gate connection (example)
+route_m1([(origin_x + 600, origin_y - 100), (origin_x + 1400, origin_y - 80)], width=200)
+
+# Tail resistor to VSS
+route_m1([(origin_x - 1*grid_x - 400 + 50, origin_y + int(0.3*grid_y)), (origin_x - 3*grid_x - 200, origin_y - 3*grid_y + 500)], width=300)
+
+# Miller cap connection (gain node to next node)
+route_m1([(origin_x + 730, origin_y + 760), (origin_x + 1100, origin_y + 760)], width=240)
+
+# Left/right nodes to AB bias network (via resistors & diodes)
+route_m1([(origin_x + 880, origin_y - 200), (origin_x + 2200, origin_y + 200)], width=220)
+route_m1([(origin_x + 2020, origin_y - 200), (origin_x + 2200, origin_y + 350)], width=220)
+
+# Diodes to AB gates
+route_m1([(origin_x + 2400 + 300, origin_y - 150), (origin_x + 2600 + 80, origin_y - 150)], width=200)
+route_m1([(origin_x + 2400 + 300, origin_y + 200), (origin_x + 2600 + 80, origin_y + 200)], width=200)
+
+# AB gates to diodes
+route_m1([(origin_x + 2600 + 80, origin_y - 150), (origin_x + 3000, origin_y - 150)], width=240)
+route_m1([(origin_x + 2600 + 80, origin_y + 200), (origin_x + 3000, origin_y + 200)], width=240)
+
+# VOUT trunk (to pad)
+route_m1([(origin_x + 3000, origin_y + 100), (origin_x + 4*grid_x + 900, origin_y + 100)], width=360)
+
+# Power trunks
+route_m2([(origin_x - 3*grid_x - 200 + 700, origin_y + 3*grid_y + 600), (origin_x + 4*grid_x + 2000, origin_y + 3*grid_y + 600)], width=600)  # VDD
+route_m2([(origin_x - 3*grid_x - 200 + 700, origin_y - 3*grid_y - 600), (origin_x + 4*grid_x + 2000, origin_y - 3*grid_y - 600)], width=600)  # VSS
+
+# Small visual connections for pads to local nets (clean look)
+route_m1([(origin_x - 3*grid_x - 400 + 700, origin_y + 0*grid_y + 500), (origin_x - 2400, origin_y + 0*grid_y + 500)], width=220)
+route_m1([(origin_x - 3*grid_x - 400 + 700, origin_y + 1*grid_y + 500), (origin_x - 2400, origin_y + 1*grid_y + 500)], width=220)
+route_m1([(origin_x + 4*grid_x + 900, origin_y + 0*grid_y + 600), (origin_x + 3400, origin_y + 0*grid_y + 600)], width=220)
+
+# -----------------------
+# Labels
+# -----------------------
+text_insert = lambda s,x,y: text_insert  # compatibility no-op placeholder (we can use top shapes directly)
+top.shapes(L_TEXT).insert(pya.Text("OPAMP - Padrão C organizado (células)", pya.Trans(origin_x - 400, origin_y + 3600)))
+top.shapes(L_TEXT).insert(pya.Text("Cada componente é uma célula; rotas em METAL1/METAL2", pya.Trans(origin_x - 400, origin_y + 3760)))
+
+# -----------------------
+# Finalize & save
+# -----------------------
+top.flatten(True)
+gds_name = "opamp_framework_C_organized.gds"
+layout.write(gds_name)
+print("SUCESSO: GDS gerado ->", gds_name)

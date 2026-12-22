@@ -1,0 +1,53 @@
+LTspice 24.0.9 for Windows
+Circuit: * ProjetoFInal.asc
+Start Time: Thu Dec  4 21:46:59 2025
+Warning: Multiple definitions of model "2scr375p" Type: BJT
+Warning: Multiple definitions of model "bc857b" Type: BJT
+Warning: Multiple definitions of model "bc847c" Type: BJT
+Warning: Multiple definitions of model "bc847b" Type: BJT
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = modified trap
+Limiting rise time of source v6 to 0.05
+Limiting fall time of source v6 to 0.05
+WARNING: Less than two connections to node voutwildlar.  This node is used by q2.
+WARNING: Less than two connections to node n082.  This node is used by q83.
+WARNING: Less than two connections to node n081.  This node is used by q97.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+Gmin = 1.89714e-08
+Gmin = 2.03704e-09
+Gmin = 2.18725e-10
+Gmin = 2.34854e-11
+Gmin = 2.52173e-12
+Gmin = 2.70769e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+Heightened Def Con from 0.0005 ++++++++to 0.0005
+Heightened Def Con from 0.0005 to 0.0005
+Heightened Def Con from 0.0015 to 0.0015
+Heightened Def Con from 0.0045 +to 0.0045
+Heightened Def Con from 0.0055 to 0.0055
+Heightened Def Con from 0.0085 to 0.0085
+Heightened Def Con from 0.0085 to 0.0085
+Heightened Def Con from 0.0095 to 0.0095
+Heightened Def Con from 0.0125 ++++to 0.0125
+Heightened Def Con from 0.0125 to 0.0125
+Heightened Def Con from 0.0135 to 0.0135
+Heightened Def Con from 0.0165 +to 0.0165
+Heightened Def Con from 0.0165 to 0.0165
+Heightened Def Con from 0.0175 to 0.0175
+Total elapsed time: 1.390 seconds.
+
