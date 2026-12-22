@@ -90,5 +90,4 @@ Light-dependent relay circuit with LTspice simulation, KiCad schematic and PCB, 
 | Instruments visible in photographs | Minipa / Politerm multimeters, Tektronix TBS1000C and TDS2002B oscilloscopes, PQL-40 function generator |
 
 ## Contact
-
-The repository files do not record an email address, telephone number, or professional profile. Those details need to be added by the author before publication.
+filipebudin@gmail.com
