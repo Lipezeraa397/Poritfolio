@@ -4,7 +4,7 @@
 
 This is a mixed-signal thermometer design: temperature is taken from the base-emitter junction of a transistor, conditioned by operational amplifiers, and intended for display by an ICL7107 converter with 3½-digit displays.
 
-The folder contains the LTspice simulation, the resistor spreadsheet, the KiCad project, and the simulation log. There is no photograph of an assembled board or of a working display.
+The folder contains the LTspice simulation, the resistor spreadsheet, the KiCad project, the simulation log, and exported schematic/PCB figures. There is no photograph of an assembled board or of a working display.
 
 ## Objectives
 
@@ -70,16 +70,30 @@ Simulation values:
 ├── ProjetoFinal.asc
 ├── ProjetoFinal.log
 ├── ValoresDosResistores.xlsx
+├── docs/
+│   ├── schematic.pdf
+│   ├── schematic.svg
+│   ├── pcb-top.svg
+│   ├── pcb-3d.png
+│   ├── bom.csv
+│   └── drc-report.txt
 └── ProjetoFinal/
     ├── ProjetoFinal.kicad_pro
     ├── ProjetoFinal.kicad_sch
-    ├── ProjetoFinal.kicad_pcb
-    └── ProjetoFinal.kicad_prl
+    └── ProjetoFinal.kicad_pcb
 ```
 
 ## Results
 
-There are no PCB or prototype images in this folder.
+There is no photograph of a fabricated board. The KiCad exports below show the current design files.
+
+![KiCad schematic](docs/schematic.svg)
+
+![KiCad PCB top view](docs/pcb-top.svg)
+
+![KiCad 3D render](docs/pcb-3d.png)
+
+The BOM in `docs/bom.csv` keeps generic values `R` and `C` where the schematic does not store a numeric value. DRC reports a malformed outline because `Edge.Cuts` has no board edge, plus additional silkscreen and connectivity warnings.
 
 The simulation log shows:
 
@@ -108,6 +122,7 @@ Observed differences:
 - LTspice uses 2N2222 and 1N750; KiCad uses BC107 and BZV55B4V7
 - KiCad schematic resistors keep the generic value `R`
 - the PCB thickness is 1.6 mm with F.Cu/B.Cu layers, but no `Edge.Cuts` outline was found; a 60 mm × 63 mm rectangle exists only on `F.SilkS`
+- KiCad DRC reports 155 violations, including the missing board outline
 - there is no photographic evidence of fabrication or thermal characterization of the board
 
 ## How to Run / Reproduce

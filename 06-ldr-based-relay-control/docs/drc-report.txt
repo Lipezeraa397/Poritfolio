@@ -1,0 +1,46 @@
+** Drc report for PlacaPedrao.kicad_pcb **
+** Created on 2026-12-30T10:07:57 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 7 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: configuração da serigrafia da placa; warning
+    @(94.4000 mm, 65.5000 mm): Rectangle on Edge.Cuts
+    @(116.5000 mm, 65.5300 mm): Reference field of D6
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: configuração da serigrafia da placa; warning
+    @(94.4000 mm, 65.5000 mm): Rectangle on Edge.Cuts
+    @(111.4200 mm, 65.9000 mm): Footprint text of D6 (K)
+[lib_footprint_issues]: A configuração atual não inclui a biblioteca de footprints 'FootLip'
+    Local override; warning
+    @(134.0000 mm, 74.5000 mm): Footprint K1
+[lib_footprint_mismatch]: O footprint 'TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm' não corresponde à cópia na biblioteca 'TerminalBlock'
+    Local override; warning
+    @(100.5325 mm, 74.2500 mm): Footprint V1
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(135.5000 mm, 83.7300 mm): Arc of Q6 on F.Silkscreen
+    @(137.1300 mm, 86.4600 mm): Reference field of R6
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(137.7750 mm, 111.3700 mm): Reference field of R8
+    @(138.2250 mm, 110.6300 mm): Reference field of R2
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(130.2250 mm, 101.6300 mm): Reference field of R4
+    @(129.5000 mm, 100.4200 mm): Reference field of Q3
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

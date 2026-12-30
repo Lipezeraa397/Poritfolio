@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project conditions the voltage of an LM35 sensor with operational amplifiers. The folder contains the Simulink/Simscape model, the LTspice schematic, a MATLAB sweep script, and the measurement spreadsheet.
+This project conditions the voltage of an LM35 sensor with operational amplifiers. The folder contains the Simulink/Simscape model, the LTspice schematic, a MATLAB sweep script, the measurement spreadsheet, and a comparison plot generated from that spreadsheet.
 
 ## Objectives
 
@@ -53,12 +53,19 @@ flowchart TD
 ├── Modelos.asc
 ├── Modelos.slx
 ├── Pratica4.m
-└── Relatorio4_1.xlsx
+├── Relatorio4_1.xlsx
+├── requirements.txt
+├── scripts/plot_comparison.py
+└── outputs/lm35_comparison.png
 ```
 
 ## Results
 
-There are no exported figures. Numerical results are in the spreadsheet.
+Numerical results are in the spreadsheet. The figure below plots those stored values; it is not a new bench measurement.
+
+![LM35 sensor and conditioner comparison](outputs/lm35_comparison.png)
+
+Dotted vertical lines mark 32 °C and 37 °C, where the practical LM35 reading falls below the previous temperature point.
 
 Bench measurements:
 
@@ -106,6 +113,13 @@ Pratica4
 
 As versioned, the script looks for `Pratica4__Subtrator` and the variable `corrente`. That model name does not match `Modelos.slx`.
 
+To regenerate the comparison figure from the spreadsheet:
+
+```powershell
+pip install -r requirements.txt
+python scripts/plot_comparison.py
+```
+
 `slprj` and `*_grt_rtw` folders are listed in `.gitignore` and are not part of this copy.
 
 These run steps are taken from the files. They were not re-executed during documentation.
@@ -117,3 +131,4 @@ These run steps are taken from the files. They were not re-executed during docum
 - The measured output range does not cover −5 V to +5 V.
 - The spreadsheet records nearly zero simulated heating, with no discussion in the file itself.
 - Theoretical, simulated, and measured curves are stored as table columns. Simulated points are not labeled as measurements.
+- `Pratica4.m` remains unaligned with `Modelos.slx`; the published figure comes from the spreadsheet, not from a new Simulink run.

@@ -1,6 +1,7 @@
 *-backups/
 fp-info-cache
 *.raw
+*.kicad_prl
 *.kicad_pro-bak
 \#auto_saved_files\#
 .DS_Store

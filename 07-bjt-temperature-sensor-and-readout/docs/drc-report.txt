@@ -1,0 +1,638 @@
+** Drc report for ProjetoFinal.kicad_pcb **
+** Created on 2026-12-30T10:08:38 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 155 DRC violations **
+[invalid_outline]: A placa tem um contorno malformado (nenhuma aresta foi encontrada na camada Edge.Cuts)
+    Local override; error
+    @(0.0000 mm, 0.0000 mm): PCB
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(124.7249 mm, 82.8811 mm): Via [+10V] on F.Cu - B.Cu
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.2361 mm, 76.0661 mm): Reference field of U2
+    @(150.9061 mm, 75.5011 mm): Segment of U8 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.2361 mm, 76.0661 mm): Reference field of U2
+    @(158.5261 mm, 75.5011 mm): Segment of U8 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.0261 mm, 87.6561 mm): Reference field of RV5
+    @(167.2961 mm, 77.0661 mm): Segment of U7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.0261 mm, 87.6561 mm): Reference field of RV5
+    @(164.8061 mm, 77.0061 mm): Rectangle of U7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(174.9911 mm, 87.7911 mm): Reference field of D1
+    @(164.8061 mm, 77.0061 mm): Rectangle of U7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(169.9461 mm, 76.0661 mm): Reference field of U7
+    @(169.5361 mm, 75.5011 mm): Segment of U10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(153.0961 mm, 77.0061 mm): Rectangle of U2 on F.Silkscreen
+    @(158.3361 mm, 87.6561 mm): Reference field of RV3
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(155.5861 mm, 87.3461 mm): Segment of U2 on F.Silkscreen
+    @(158.3361 mm, 87.6561 mm): Reference field of RV3
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(141.3861 mm, 77.0061 mm): Rectangle of U1 on F.Silkscreen
+    @(150.6461 mm, 87.6561 mm): Reference field of RV2
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 109.3061 mm): Circle of C10 on F.Silkscreen
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.9854 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.0254 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.0654 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.1054 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.1454 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.1854 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(166.2254 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.2654 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.3054 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.3454 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(166.3854 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(166.4254 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(166.4654 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.5054 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.5454 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.5854 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(174.9911 mm, 91.1311 mm): Reference field of D2
+    @(172.3311 mm, 90.9011 mm): Segment of D1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.9161 mm, 97.7021 mm): Segment of RV5 on F.Silkscreen
+    @(165.3454 mm, 99.0061 mm): Reference field of C9
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 99.0061 mm): Reference field of C9
+    @(165.9161 mm, 98.8161 mm): Segment of RV5 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.2261 mm, 97.7021 mm): Segment of RV3 on F.Silkscreen
+    @(158.7056 mm, 99.0061 mm): Reference field of C6
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 102.7561 mm): Circle of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(165.3454 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3854 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(165.4254 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(165.4654 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.2254 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.2654 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.3054 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.3454 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.3854 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.4254 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(174.3861 mm, 105.2561 mm): Reference field of U5
+    @(169.2761 mm, 104.7661 mm): Segment of U4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(143.8761 mm, 87.3461 mm): Segment of U1 on F.Silkscreen
+    @(144.6861 mm, 87.7761 mm): Reference field of R1
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(144.6861 mm, 87.7761 mm): Reference field of R1
+    @(141.3861 mm, 77.0061 mm): Rectangle of U1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(142.7661 mm, 90.6161 mm): Segment of R1 on F.Silkscreen
+    @(144.6861 mm, 90.9261 mm): Reference field of R2
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(142.7661 mm, 93.7661 mm): Segment of R2 on F.Silkscreen
+    @(144.6861 mm, 94.0761 mm): Reference field of R3
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(144.6861 mm, 97.2261 mm): Reference field of R4
+    @(142.7661 mm, 96.9161 mm): Segment of R3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(143.8761 mm, 77.0661 mm): Segment of U1 on F.Silkscreen
+    @(144.6861 mm, 87.7761 mm): Reference field of R1
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(146.5261 mm, 76.0661 mm): Reference field of U1
+    @(141.5911 mm, 75.5011 mm): Segment of U6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(165.3454 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(165.3854 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.4254 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(165.4654 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 105.5561 mm): Reference field of C10
+    @(165.9454 mm, 103.7961 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 102.7561 mm): Circle of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.2659 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.3059 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.3459 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.3859 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.4259 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.4659 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+    @(152.5059 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+    @(152.5459 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.5859 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.6259 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+    @(152.6659 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.7059 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+    @(152.7459 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.0659 mm, 109.3061 mm): Circle of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(144.6861 mm, 116.1261 mm): Reference field of R11
+    @(142.7661 mm, 115.8161 mm): Segment of R10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(142.7661 mm, 118.9661 mm): Segment of R11 on F.Silkscreen
+    @(144.6861 mm, 119.2761 mm): Reference field of R12
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.2261 mm, 98.8161 mm): Segment of RV3 on F.Silkscreen
+    @(158.7056 mm, 99.0061 mm): Reference field of C6
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(158.7856 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(158.8256 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(158.8656 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.9056 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(158.9456 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(158.9856 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(159.0256 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.0656 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.1056 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.1456 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.1856 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.2256 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.2656 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.3056 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(159.3456 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(159.3856 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(159.4256 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(158.7456 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.4656 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+    @(159.5056 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.5456 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.5856 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.6256 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.6656 mm, 103.7961 mm): Segment of C6 on F.Silkscreen
+    @(158.7056 mm, 105.5561 mm): Reference field of C7
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(150.5361 mm, 98.8161 mm): Segment of RV2 on F.Silkscreen
+    @(152.0659 mm, 99.0061 mm): Reference field of C3
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 102.7561 mm): Circle of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(165.9054 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(165.9454 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(165.9854 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.0254 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.0654 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.1054 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(166.1454 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(165.3454 mm, 112.1061 mm): Reference field of C11
+    @(166.1854 mm, 110.3461 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(142.7661 mm, 109.5161 mm): Segment of R7 on F.Silkscreen
+    @(144.6861 mm, 109.8261 mm): Reference field of R9
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(142.7661 mm, 112.6661 mm): Segment of R9 on F.Silkscreen
+    @(144.6861 mm, 112.9761 mm): Reference field of R10
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.7859 mm, 103.7961 mm): Segment of C3 on F.Silkscreen
+    @(152.0659 mm, 105.5561 mm): Reference field of C4
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(142.7661 mm, 103.2161 mm): Segment of R5 on F.Silkscreen
+    @(144.6861 mm, 103.5261 mm): Reference field of R6
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(144.6861 mm, 106.6761 mm): Reference field of R7
+    @(142.7661 mm, 106.3661 mm): Segment of R6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(144.6861 mm, 100.3761 mm): Reference field of R5
+    @(142.7661 mm, 100.0661 mm): Segment of R4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.8659 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.9059 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.1859 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.2259 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.2659 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.3059 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.3459 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.3859 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.4259 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.4659 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.5059 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.5459 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.5859 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.6259 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.6659 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.7059 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.7459 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.7859 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(152.0659 mm, 112.1061 mm): Reference field of C5
+    @(152.8259 mm, 110.3461 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(158.7856 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(158.8256 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(158.8656 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(158.9056 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.9456 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(158.9856 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.0256 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.0656 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.1056 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.1456 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.1856 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.2256 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.2656 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.3056 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.3856 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.4256 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.4656 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(159.5056 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.3456 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.5456 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(159.5856 mm, 110.3461 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuração da serigrafia da placa; warning
+    @(158.7056 mm, 112.1061 mm): Reference field of C8
+    @(158.7056 mm, 109.3061 mm): Circle of C7 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

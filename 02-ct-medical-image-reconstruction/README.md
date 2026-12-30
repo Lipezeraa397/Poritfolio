@@ -4,7 +4,7 @@
 
 This folder contains Python code for 3D reconstruction from a DICOM series, with volume export, orthogonal slices, maximum-intensity projection (MIP), and an isosurface.
 
-The DICOM series used to generate the local figures in `output/` is not versioned. Without the `.dcm` files, the reconstruction scripts cannot reproduce those figures.
+The DICOM series used to generate the figures in `output/` is not versioned. Without the `.dcm` files, the reconstruction scripts cannot reproduce those figures. The published PNG files are derived views for documentation. They are not a diagnostic study.
 
 ## Objectives
 
@@ -36,11 +36,11 @@ flowchart LR
 
 | Stage | Files |
 |---|---|
-| Input expected by the code | folder with `.dcm`; the script default is `Computed Tomography (CT) of the Brain/files/tumor` |
+| Input expected by the code | folder with `.dcm`, passed with `--pasta`; there is no default series in this repository |
 | Processing | `reconstruir_volume_3d.py`, `gerar_gif_3d.py` |
 | Local output | `output/tumor_cortes_ortogonais.png`, `output/tumor_mip.png`, `output/tumor_superficie_3d.png` |
 
-The default script folder does not exist in this repository. Reconstruction requires `--pasta`.
+Reconstruction requires `--pasta`. The original DICOM series is not published.
 
 ## Technologies and Components
 
@@ -79,15 +79,21 @@ CuPy is not listed in `requirements.txt`.
 └── requirements.txt
 ```
 
-Local figures in `output/`, the COVID-19 classification folder, and illustrative MRI and scanner images remain in the local working copy. They are excluded from publication until origin and permission are confirmed.
+The COVID-19 classification folder and illustrative MRI and scanner images remain in the local working copy and stay excluded from publication. The three derived PNG figures in `output/` are published.
 
 ## Results
 
 The code implements DICOM-to-HU conversion, sorting by patient position, a 40/80 HU window, axial MIP, and a 200 HU isosurface.
 
-Local figures generated earlier show axial `z = 42`, sagittal `y = 256`, and coronal `x = 256`. That implies a volume with at least 85 slices and 512 pixels on the Y and X axes. The corresponding `.npy` file is not versioned, so the full shape could not be re-read. Those figures are not part of the published tree.
+The published figures show axial `z = 42`, sagittal `y = 256`, and coronal `x = 256`. That implies a volume with at least 85 slices and 512 pixels on the Y and X axes. The corresponding `.npy` file is not versioned, so the full shape could not be re-read.
 
-The local MIP image is nearly saturated after the 40/80 HU window. The local isosurface at 200 HU shows a skull surface.
+![Orthogonal slices with a brain window](output/tumor_cortes_ortogonais.png)
+
+![Maximum-intensity projection along Z](output/tumor_mip.png)
+
+![Isosurface at 200 HU](output/tumor_superficie_3d.png)
+
+The MIP image is nearly saturated after the 40/80 HU window. The isosurface at 200 HU shows a skull surface, not a segmented tumor mesh.
 
 ## How to Run / Reproduce
 
@@ -123,7 +129,7 @@ These commands are the ones defined by the scripts. Reconstruction was not re-ex
 ## Limitations
 
 - The DICOM series, `.npy`/`.npz` volumes, and GIFs are not in the repository.
-- The default script path points to a folder that does not exist here.
+- `--pasta` is required because the original series is not published.
 - No PDF or DOCX report is versioned in this folder.
 - No classification training script is present, even though a local ignored folder contains COVID-19 classification figures.
 - Identifiable patient data must not be added to the repository.

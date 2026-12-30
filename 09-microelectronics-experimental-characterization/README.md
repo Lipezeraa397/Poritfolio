@@ -8,7 +8,7 @@ Three laboratory exercises:
 2. CMOS inverter on a breadboard
 3. current-mirror family with a transistor array
 
-The versioned material is photographic, plus a spreadsheet of current-mirror calculations. There is no PDF report in this folder. The numbers below come from the photographs, the spreadsheet, or, where indicated, visual reading of instrument displays.
+The versioned material is photographic, plus a spreadsheet of current-mirror calculations. There is no PDF report in this folder. The numbers below come from the photographs, the spreadsheet, or, where indicated, visual reading of instrument displays. The procedure below is reconstructed from those files; it is not a substitute for the original lab handout.
 
 ## Objectives
 
@@ -139,6 +139,12 @@ Verified:
 - the spreadsheet quantifies gain and error for several mirror topologies
 - base-current reduction and the Wilson mirror reduced error relative to the simple mirror of part C
 
+## Procedure reconstructed from the files
+
+1. Carbon resistor: deposit or place the graphite film and measure resistance with a multimeter at different probe spacings. The photographs record four readings between 2.514 kΩ and 4.469 kΩ. Tape length and width are not written on the photographs.
+2. CMOS inverter: assemble the 14-pin DIP on a breadboard, drive it with the PQL-40 generator, and capture gate levels, a 10 kHz square wave, series and parallel cascades, capacitive load, ramp gain, sine-to-square conversion, and an infrared-detector pulse train.
+3. Current mirrors: bias the transistor array with the spreadsheet values `R0 = 50 kΩ`, `R1 = 10 kΩ`, `V0 = 5 V`, then measure simple, base-current-compensated, Wilson, Widlar, and CTAT topologies. Part B of the simple mirror produced gains in the thousands and should be treated as an unsuitable measurement condition.
+
 ## How to Run / Reproduce
 
 There is no software to execute. Photographs open in any image viewer. The spreadsheet opens in an `.xlsx` editor.
@@ -147,7 +153,7 @@ Repeating the experiments requires a breadboard, supply, multimeter, oscilloscop
 
 ## Limitations
 
-- There is no written report with the complete procedure.
+- There is no original PDF lab report. The procedure above is reconstructed from photographs and the spreadsheet.
 - Several conclusions depend on visual reading of displays.
 - Commercial IC and phototransistor codes were not confirmed from the photographs.
 - Part B of the simple mirror produced gains that are physically implausible for a 1:1 or 1:10 mirror.

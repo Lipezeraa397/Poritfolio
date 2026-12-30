@@ -19,4 +19,7 @@ Thumbs.db
 Computed Tomography (CT) Diagnosis of COVID-19/
 d777ed0952e94d1132069de60e91d036.jpg
 ressonancia-magnetica-da-face.jpg
-output/
+
+# Volumes and animations stay local; derived PNG figures may be published
+output/*
+!output/*.png

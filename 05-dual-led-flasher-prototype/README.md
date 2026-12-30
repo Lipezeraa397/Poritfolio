@@ -4,7 +4,7 @@
 
 This is the first board exercise in the set: a discrete circuit that alternates two LEDs, assembled on phenolic board, plus a mechanical enclosure modeled in CAD and exported as STEP.
 
-No schematic, netlist, or bill of materials is stored in this folder. The electrical description is limited to what the photographs show.
+No schematic, netlist, or bill of materials is stored in this folder. The electrical description is limited to what the photographs show. A reconstructed schematic was not added, because component values cannot be read from the photographs.
 
 ## Objectives
 
@@ -34,6 +34,16 @@ flowchart LR
 ```
 
 The photographs `Pisca1.jpeg` and `Pisca2.jpeg` record the two states: left LED on and right LED on. `ParteDeBaixo.jpeg` shows the copper side, with pads and continuous traces.
+
+Visible on the assembled board:
+
+- two TO-92 transistor packages
+- two electrolytic capacitors
+- several axial resistors
+- one red LED and one clear LED
+- alligator-clip supply leads
+
+These observations support an astable flasher reading. They do not identify resistor or capacitor values.
 
 ```
 .

@@ -4,7 +4,7 @@
 
 This project follows an operational-amplifier cycle: specification, LTspice simulation, a Simscape model with thermal sensing, MATLAB geometry sizing, and educational layout in KLayout.
 
-Several maturity stages share the same folder. The drafts `Draft1.asc` through `Draft8.asc`, the schematic `ProjetoFInal.asc`, and the symbol `CircuitoFinalComoSimbolo.asc` are not the same circuit. The notes below describe each group from the files themselves.
+Several maturity stages share the same folder. The drafts `Draft1.asc` through `Draft8.asc`, the schematic `ProjetoFInal.asc`, and the symbol `CircuitoFinalComoSimbolo.asc` are not the same circuit. For reading this repository, treat `SimulacaoLT/Draft7.asc` as the discrete reference schematic: it is the revision with a published figure, a differential pair, class-AB output, and a 33 pF Miller capacitor. The notes below still describe each group from the files themselves.
 
 ## Objectives
 
@@ -33,8 +33,8 @@ The specification notes a 15 V supply and cites BC547. The same note records com
 | LTspice | `SimulacaoLT/*.asc`, `*.cir`, `*.log`, `*.asy` |
 | MATLAB | `CalculoValores.m`, `CalculoValoresTransistores.m`, `compare_current_mirrors.m` |
 | Simulink / Simscape | `SimulacaoSimulink/Simulacao.slx` |
-| KLayout / Python | `Nova pasta/klayout_script.py`, `Nova pasta/layout_circuito.py`, `Layoult/Opamp1.txt`, `Layoult/Opamp2.txt` |
-| GDS | `Layoult/opamp_full_with_AB.gds` |
+| KLayout / Python | `klayout-scripts/klayout_script.py`, `klayout-scripts/layout_circuito.py`, `layout-gds/Opamp1.txt`, `layout-gds/Opamp2.txt` |
+| GDS | `layout-gds/opamp_full_with_AB.gds` |
 
 ## Implementation
 
@@ -71,8 +71,8 @@ The script comment asks for replacement with real process values.
 
 Two styles are present:
 
-- `Nova pasta/`: generic layers 1/0 to 8/0, example rules (poly 0.20 µm, metal 0.25 µm, contact 0.22 µm)
-- `Layoult/Opamp1.txt` and `Opamp2.txt`: educational SKY130-like mapping (`65/20`, `66/20`, `67/44`, `68/20`, `69/20`)
+- `klayout-scripts/`: generic layers 1/0 to 8/0, example rules (poly 0.20 µm, metal 0.25 µm, contact 0.22 µm)
+- `layout-gds/Opamp1.txt` and `Opamp2.txt`: educational SKY130-like mapping (`65/20`, `66/20`, `67/44`, `68/20`, `69/20`)
 
 `Opamp1.txt` writes `opamp_full_with_AB.gds` and draws a Miller capacitor named `C1_33p`.
 
@@ -84,8 +84,8 @@ Two styles are present:
 │   ├── Draft7.png
 │   └── ProjetoFInal.asc
 ├── SimulacaoSimulink/
-├── Layoult/
-└── Nova pasta/
+├── layout-gds/
+└── klayout-scripts/
 ```
 
 The MathWorks examples `AudioPowerAmplifier/`, `ClassERFAmplifier/`, and `DifferentialPairAmplifier/` remain in the local working copy and are excluded from publication.
@@ -104,7 +104,7 @@ MATLAB snapshot of resistor and capacitor layouts, Cdom2 = 5 pF (1250 µm²):
 
 ![Calculated resistor and capacitor layouts](SimulacaoSimulink/ic_layout_outputs/layout_snapshot.png)
 
-The GDS file `Layoult/opamp_full_with_AB.gds` exists and is binary. It was not opened in KLayout during the audit; `Layout.png` is the available visual evidence.
+The GDS file `layout-gds/opamp_full_with_AB.gds` exists and is binary. It was not opened in KLayout during the audit; `Layout.png` is the available visual evidence.
 
 Verified:
 
@@ -140,15 +140,15 @@ Simulink: open `SimulacaoSimulink/Simulacao.slx` with Simscape Electrical.
 KLayout:
 
 1. `File > Run Script` or Macro Development
-2. Run `Nova pasta/klayout_script.py` or paste `Layoult/Opamp1.txt`
+2. Run `klayout-scripts/klayout_script.py` or paste `layout-gds/Opamp1.txt`
 3. `Opamp1.txt` writes the GDS in the KLayout working directory
 
-`Nova pasta/README.md` also suggests `python layout_circuito.py`. That script imports `pya`, the KLayout API; running it directly in CPython outside KLayout is expected to fail.
+`klayout-scripts/README.md` also suggests `python layout_circuito.py`. That script imports `pya`, the KLayout API; running it directly in CPython outside KLayout is expected to fail.
 
 ## Limitations
 
-- Several schematic revisions coexist and must not be treated as one final circuit.
-- Waveform files are absent, so AC/transient performance figures are unavailable.
+- Several schematic revisions coexist. `Draft7.asc` is the discrete reference used for the published figure; it is not electrically proven equivalent to the MOS layout.
+- Open-loop gain, GBW, and slew rate remain unextracted because `.raw` waveform files are not in the repository.
 - MATLAB process parameters are labeled as examples.
 - The educational layout converts BJTs to MOS devices.
 - No fabrication, tape-out, or physical validation is documented.

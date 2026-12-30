@@ -2,7 +2,7 @@
 
 ## Overview
 
-This circuit drives a relay from illumination measured by an LDR. The folder contains the LTspice simulation, the KiCad project, a custom relay footprint, a prototype photograph, and a note on fabrication problems.
+This circuit drives a relay from illumination measured by an LDR. The folder contains the LTspice simulation, the KiCad project, a custom relay footprint, a prototype photograph, exported schematic/PCB figures, a BOM taken from the KiCad schematic, and a note on fabrication problems.
 
 ## Objectives
 
@@ -43,11 +43,17 @@ The photographed board uses axial diodes and a blue relay.
 .
 ├── RelêCima.jpeg
 ├── Problema relê.txt
+├── docs/
+│   ├── schematic.pdf
+│   ├── schematic.svg
+│   ├── pcb-top.svg
+│   ├── pcb-3d.png
+│   ├── bom.csv
+│   └── drc-report.txt
 └── PlacaPedrao/
     ├── PlacaPedrao.kicad_pro
     ├── PlacaPedrao.kicad_sch
     ├── PlacaPedrao.kicad_pcb
-    ├── PlacaPedrao.kicad_prl
     ├── Circuito.asc
     ├── Draft1.asc
     └── FootLip.pretty/Relay_Pedrao.kicad_mod
@@ -65,9 +71,18 @@ The KiCad PCB has a rectangular outline of 50 mm × 50 mm (`Edge.Cuts` from 94.4
 
 There is no photograph of the solder side in this repository.
 
+![KiCad schematic](docs/schematic.svg)
+
+![KiCad PCB top view](docs/pcb-top.svg)
+
+![KiCad 3D render](docs/pcb-3d.png)
+
+The BOM in `docs/bom.csv` lists the schematic values as stored in KiCad. Eight resistors still have the generic value `R`. The DRC report records 7 warnings and 0 unconnected pads; the warnings are silkscreen, local footprint library, and footprint mismatch items.
+
 Verified:
 
 - complete KiCad project with a local relay footprint
+- exported schematic, PCB views, BOM, and DRC report
 - LTspice simulation with LDR sweep
 - soldered prototype
 - explicit record of layout, footprint, and soldering failures

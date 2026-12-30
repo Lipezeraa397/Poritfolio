@@ -4,7 +4,7 @@
 
 The script `scripts/analisar_ecg.py` compares two ECG traces labeled as sinus rhythm and atrial fibrillation. The flow filters the signals, detects R peaks, computes RR intervals and SDNN, and writes three figures.
 
-The `data/` folder contains only `.gitkeep`. The versioned results in `outputs/figures/` correspond to `--demo` mode, which generates synthetic signals. No clinical CSV is stored in this folder.
+The versioned results in `outputs/figures/` correspond to `--demo` mode, which generates synthetic signals. The folder `data/` also stores two 12-second MIT-BIH excerpts, and `outputs/physionet/` stores the figures from that real-recording run. These excerpts are didactic. They are not a clinical validation.
 
 ## Objectives
 
@@ -53,12 +53,13 @@ CSV input:
 ```
 .
 ├── scripts/analisar_ecg.py
+├── scripts/download_mitdb_excerpt.py
 ├── requirements.txt
-├── data/.gitkeep
-└── outputs/figures/
-    ├── 01_sinais_tempo.png
-    ├── 02_histograma_rr.png
-    └── 03_fft.png
+├── data/
+│   ├── mitdb_100_mlii_12s.csv
+│   └── mitdb_201_mlii_12s.csv
+├── outputs/figures/
+└── outputs/physionet/
 ```
 
 ## Results
@@ -83,16 +84,51 @@ The histogram shows the separation: the sinus trace concentrates RR near 830–8
 
 These numbers describe the synthetic generator. They are not a clinical recording.
 
+### PhysioNet MIT-BIH excerpts
+
+A second run used 12-second MLII excerpts:
+
+- record 100, annotated sinus rhythm at the start, with one atrial premature beat in the window
+- record 201, annotated atrial fibrillation at the start
+
+```powershell
+python scripts/analisar_ecg.py --normal data/mitdb_100_mlii_12s.csv --afib data/mitdb_201_mlii_12s.csv --time-col time --signal-col ecg --fs 360 --out-dir outputs/physionet
+```
+
+![PhysioNet time-domain signals](outputs/physionet/01_sinais_tempo.png)
+
+![PhysioNet RR histogram](outputs/physionet/02_histograma_rr.png)
+
+![PhysioNet FFT](outputs/physionet/03_fft.png)
+
+| Metric | Record 100 excerpt | Record 201 excerpt |
+|---|---|---|
+| fs | 360 Hz | 360 Hz |
+| R peaks | 15 | 16 |
+| Mean RR | 812.10 ms | 731.48 ms |
+| Mean heart rate | 73.9 bpm | 82.0 bpm |
+| SDNN | 71.82 ms | 113.93 ms |
+
+The AF excerpt has a wider RR spread than the sinus excerpt. Twelve seconds is a short window, and the detector is not a clinical classifier.
+
 Verified from the code and the demo run:
 
 - filtering, R detection, RR, SDNN, and FFT
-- three figures in `outputs/figures/`
+- three figures in `outputs/figures/` from `--demo`
+- three figures in `outputs/physionet/` from the MIT-BIH excerpts
 - much larger SDNN on the synthetic atrial-fibrillation trace than on the sinus trace
 
 ## How to Run / Reproduce
 
 ```powershell
 pip install -r requirements.txt
+```
+
+Rebuild the PhysioNet CSV files if needed (`wfdb` is required only for this download step):
+
+```powershell
+pip install wfdb pandas
+python scripts/download_mitdb_excerpt.py
 ```
 
 Demonstration with synthetic signals:
@@ -117,7 +153,7 @@ Useful parameters already implemented: `--window`, `--out-dir`, `--dpi`, `--low-
 
 ## Limitations
 
-- No real recordings are stored in `data/`.
+- The PhysioNet files are 12-second excerpts, not full 30-minute records.
 - The detector can fail on noisy ECG, tall T waves, or low amplitude.
 - The 3–9 Hz band is a visual highlight; the script does not compute a spectral atrial-fibrillation index.
 - Demo mode does not reproduce a complete P-QRS-T morphology; the QRS is a Gaussian pulse.
@@ -125,4 +161,7 @@ Useful parameters already implemented: `--window`, `--out-dir`, `--dpi`, `--low-
 
 ## References
 
-The `--demo` mode generates local synthetic data. It does not use PhysioNet or another clinical database.
+- PhysioNet MIT-BIH Arrhythmia Database: [https://physionet.org/content/mitdb/1.0.0/](https://physionet.org/content/mitdb/1.0.0/)
+- Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng Med Biol. 2001;20(3):45-50.
+- License of the MIT-BIH records: Open Data Commons Attribution License v1.0
+- The `--demo` mode generates local synthetic data and does not use PhysioNet.

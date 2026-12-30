@@ -14,6 +14,9 @@ __pycache__/
 analysis_export/debug_full_system_run.log
 analysis_export/ecgsim_setup.log
 analysis_export/debug_pipeline_report.json
+analysis_export/plots/_dbg_proc_analise.png
+data_processed/_dbg_proc.csv
+data_processed/_smoke_proc.csv
 
 # Terceiros: origem e permissão de publicação ainda não confirmadas
 matlab/readECGsim.m

@@ -108,7 +108,7 @@ def collect_ecgsim_run_params() -> Dict[str, Any]:
         "ECGSIM_VENTRICLE_TRI_FALLBACK": os.environ.get("ECGSIM_VENTRICLE_TRI_FALLBACK", "heart.tri").strip()
         or "heart.tri",
         "ECGSIM_VENTRICLE_MESH_ALT": os.environ.get("ECGSIM_VENTRICLE_MESH_ALT", "").strip(),
-        "ECGSIM_LOWPASS_HZ": os.environ.get("ECGSIM_LOWPASS_HZ", "50").strip() or "50",
+        "ECGSIM_LOWPASS_HZ": os.environ.get("ECGSIM_LOWPASS_HZ", "45").strip() or "45",
         "ECGSIM_BANDPASS_LOW_HZ": float(getattr(_pre, "ECGSIM_BANDPASS_LOW_HZ", 5.0)),
         "ECGSIM_REFECG_FS": os.environ.get("ECGSIM_REFECG_FS", "1000").strip() or "1000",
         "ECGSIM_REFECG_LEAD": os.environ.get("ECGSIM_REFECG_LEAD", "").strip(),

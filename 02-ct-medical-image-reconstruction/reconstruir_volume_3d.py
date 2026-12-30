@@ -1,8 +1,7 @@
 """
 Reconstrução de volume 3D a partir de série DICOM (TC de crânio - tumor).
 Uso:
-    python reconstruir_volume_3d.py
-    python reconstruir_volume_3d.py --pasta "Computed Tomography (CT) of the Brain/files/tumor"
+    python reconstruir_volume_3d.py --pasta "path/to/dicom"
 """
 
 from __future__ import annotations
@@ -187,8 +186,8 @@ def main() -> None:
     parser.add_argument(
         "--pasta",
         type=Path,
-        default=raiz / "Computed Tomography (CT) of the Brain" / "files" / "tumor",
-        help="Pasta com arquivos .dcm",
+        required=True,
+        help="Pasta com arquivos .dcm. A série original não é publicada neste repositório.",
     )
     parser.add_argument(
         "--saida",
