@@ -2,7 +2,7 @@
 
 **Filipe da Costa Budin** · Electronics Engineering · UTFPR, Cornélio Procópio
 
-This repository collects academic engineering projects in biomedical signal processing, medical image reconstruction, analog circuit design, integrated-circuit layout, printed-circuit assembly, experimental microelectronics, mechanical CAD, and undergraduate research on histopathological subtype classification.
+This repository collects ten academic engineering projects in biomedical signal processing, medical image reconstruction, analog circuit design, integrated-circuit layout, printed-circuit assembly, experimental microelectronics, and mechanical CAD.
 
 The work was developed during Electrical and Electronics Engineering studies at UTFPR. Laboratory photographs identify UTFPR benches and instruments. Project maturity varies: some folders contain simulation and analysis only, others include PCB design, prototype photographs, or bench measurements.
 
@@ -12,14 +12,14 @@ Each project folder has its own README describing what the files actually contai
 
 | Area | Projects |
 |---|---|
-| Signal Processing and Biomedical Engineering | [01-ecg-signal-processing](01-ecg-signal-processing/), [02-ct-medical-image-reconstruction](02-ct-medical-image-reconstruction/), [03-ecg-rhythm-analysis](03-ecg-rhythm-analysis/), [11-tcc-pam50-breast-subtype-classification](11-tcc-pam50-breast-subtype-classification/) |
+| Signal Processing and Biomedical Engineering | [01-ecg-signal-processing](01-ecg-signal-processing/), [02-ct-medical-image-reconstruction](02-ct-medical-image-reconstruction/), [03-ecg-rhythm-analysis](03-ecg-rhythm-analysis/) |
 | Electronic Hardware and Circuit Design | [04-analog-opamp-design-and-layout](04-analog-opamp-design-and-layout/), [06-ldr-based-relay-control](06-ldr-based-relay-control/), [07-bjt-temperature-sensor-and-readout](07-bjt-temperature-sensor-and-readout/), [10-lm35-analog-signal-conditioning](10-lm35-analog-signal-conditioning/) |
 | Embedded Systems and Instrumentation | [05-dual-led-flasher-prototype](05-dual-led-flasher-prototype/), [06-ldr-based-relay-control](06-ldr-based-relay-control/), [09-microelectronics-experimental-characterization](09-microelectronics-experimental-characterization/), [10-lm35-analog-signal-conditioning](10-lm35-analog-signal-conditioning/) |
 | Computational Engineering and CAD | [02-ct-medical-image-reconstruction](02-ct-medical-image-reconstruction/), [05-dual-led-flasher-prototype](05-dual-led-flasher-prototype/), [08-mechanical-cad-design](08-mechanical-cad-design/) |
 
 ## Featured projects
 
-These projects are highlighted because they currently provide the clearest combination of documented method and repository evidence. Featured status is an editorial choice.
+These four projects are highlighted because they currently provide the clearest combination of documented method and repository evidence. Featured status is an editorial choice.
 
 ### ECG Signal Processing
 
@@ -61,14 +61,6 @@ Light-dependent relay circuit with LTspice simulation, KiCad schematic and PCB, 
 
 ![Assembled relay board](06-ldr-based-relay-control/Rel%C3%AACima.jpeg)
 
-### PAM50 Breast Subtype Classification (TCC)
-
-Undergraduate thesis on classifying PAM50 intrinsic subtypes from TCGA-BRCA histology tiles, with patient-level soft voting and out-of-fold evaluation.
-
-- Folder: [11-tcc-pam50-breast-subtype-classification](11-tcc-pam50-breast-subtype-classification/)
-- Evidence: thesis PDF, result figures, official patient-level metrics
-- Maturity: research pipeline with recorded OOF metrics; clinical use is not claimed
-
 ## Additional projects
 
 | Project | Folder | Maturity evidenced in the repository |
@@ -80,13 +72,15 @@ Undergraduate thesis on classifying PAM50 intrinsic subtypes from TCGA-BRCA hist
 | Microelectronics Experimental Characterization | [09-microelectronics-experimental-characterization](09-microelectronics-experimental-characterization/) | Bench photographs and a current-mirror spreadsheet |
 | LM35 Analog Signal Conditioning | [10-lm35-analog-signal-conditioning](10-lm35-analog-signal-conditioning/) | LTspice, Simulink/Simscape, MATLAB sweep script, bench spreadsheet, and comparison plot |
 
-A separate public repository, [Filtragem-de-Audio---Berimbau](https://github.com/Lipezeraa397/Filtragem-de-Audio---Berimbau), contains a Jupyter notebook on audio filtering. It is not merged into this portfolio.
+Related public repositories, kept separate from this portfolio:
+
+- [tcc-pam50-breast-subtype-classification](https://github.com/Lipezeraa397/tcc-pam50-breast-subtype-classification): undergraduate thesis on PAM50 subtype classification
+- [Filtragem-de-Audio---Berimbau](https://github.com/Lipezeraa397/Filtragem-de-Audio---Berimbau): Jupyter notebook on audio filtering
 
 ## Skills and tools evidenced by the repository
 
 - Digital filtering, event detection, and spectral analysis of ECG-like signals
 - DICOM loading, Hounsfield conversion, and volumetric visualization
-- Patient-level classification of histology tiles with convolutional networks and a foundation-model probe
 - Analog circuit simulation in LTspice
 - Simulink / Simscape Electrical models
 - Educational IC layout with KLayout and GDS export
@@ -106,7 +100,7 @@ A separate public repository, [Filtragem-de-Audio---Berimbau](https://github.com
 
 ## Suggested GitHub About text
 
-Electronics Engineering portfolio from UTFPR: ECG and CT processing, analog design, KiCad PCB, bench characterization, CAD, and a PAM50 thesis.
+Electronics Engineering portfolio from UTFPR: ECG and CT processing, analog design, KiCad PCB, bench characterization, and CAD.
 
 Suggested topics: `electronics-engineering`, `utfpr`, `ecg`, `kicad`, `ltspice`, `biomedical-engineering`, `portfolio`.
 
